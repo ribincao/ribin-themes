@@ -2,7 +2,14 @@
 
 Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 12 of my own and a `/my-themes` picker for them.
 
-![The 12 themes in /my-themes](docs/gallery.jpg)
+| | |
+|---|---|
+| **Retro Desktop, Rain**<br>![Retro Desktop, Rain](docs/gifs/retro-desktop.gif) | **Retro Desktop, Snow Night**<br>![Retro Desktop, Snow Night](docs/gifs/retro-desktop-night.gif) |
+| **Digital Rain**<br>![Digital Rain](docs/gifs/digital-rain.gif) | **Rainy Window (ASCII)**<br>![Rainy Window (ASCII)](docs/gifs/ascii-rain-window.gif) |
+| **Lighthouse (ASCII)**<br>![Lighthouse (ASCII)](docs/gifs/ascii-lighthouse.gif) | **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) |
+| **Notebook**<br>![Notebook](docs/gifs/notebook.gif) | **Black Hole**<br>![Black Hole](docs/gifs/black-hole.gif) |
+| **Taipei 101 Fireworks**<br>![Taipei 101 Fireworks](docs/gifs/taipei-101.gif) | **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) |
+| **Aurora**<br>![Aurora](docs/gifs/aurora.gif) | **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) |
 
 My themes: retro desktop with rain, retro desktop with snow at night, digital rain, a rainy window and a lighthouse drawn in ASCII characters, a corkboard and a notebook, a black hole, Taipei 101 fireworks, an aurora over snowy peaks, and two Y2K pixel-art nights (a riverside skyline and an autumn terrace). The cat in some of them is my cat, C++.
 
@@ -35,6 +42,7 @@ claude plugin validate .
 - `tools/ascii.mjs`, `tools/paper.mjs`, `tools/scenes2.mjs`, `tools/scenes3.mjs`: the other scenes.
 - `tools/pixelize.py`: turns a pixel-art PNG into SVG colour blocks (`tools/pixel/`); the Y2K scenes are built from those.
 - `preview/<id>.svg`: each scene on its own; open one in a browser to see it move.
+- `tools/record-gifs.mjs`: records `docs/gifs/<id>.gif`, each scene behind a mock chat window (needs Chrome, ffmpeg and `playwright-core`; see the top of the file).
 
 Every scene must stay under 131,072 characters (the app's limit for one SVG), and every SVG `id` needs a hyphen.
 
