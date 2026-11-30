@@ -1,0 +1,18 @@
+ribin-themes is a modified copy of "theme-examples" 0.6.0 by Anthropic
+(https://github.com/anthropics/claude-plugins-official), licensed under the
+Apache License 2.0 (see LICENSE).
+
+Changes from the original:
+- Renamed the plugin to ribin-themes.
+- Added hooks/mine/: additional themes (retro desktop with rain, retro desktop
+  with snow at night, digital rain, black hole, and two ASCII scenes: a rainy
+  window with my cat and a lighthouse; a corkboard scrapbook and a lined
+  notebook; Taipei 101 fireworks, an aurora, and two
+  Y2K pixel scenes (a riverside skyline and an autumn terrace)) appended to the theme list
+  in hooks/themes.ts.
+- Renamed the gallery heading.
+- Added a /my-themes command: a picker card of my themes as pixel thumbnails
+  (hooks/mine/thumbs.ts, built by tools/build-thumbs.py).
+
+The ASCII scenes (tools/ascii.mjs) are original code and art, inspired by the
+character-cell style of Handsher/ascii-wallpapers (MIT). No code was copied.

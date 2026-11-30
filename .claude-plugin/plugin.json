@@ -1,0 +1,12 @@
+{
+  "name": "ribin-themes",
+  "version": "0.6.0-ribin.2",
+  "description": "A fork of Anthropic's theme-examples: its 38 animated backdrops plus 12 of mine (retro desktop, digital rain, ASCII scenes, paper scrapbooks, black hole, Taipei 101 fireworks, aurora, Y2K pixel nights) in one /custom-theme gallery, with a /my-themes thumbnail picker.",
+  "author": {
+    "name": "ribincao"
+  },
+  "license": "Apache-2.0",
+  "types": "./types/index.d.ts",
+  "homepage": "https://github.com/ribincao/ribin-themes",
+  "repository": "https://github.com/ribincao/ribin-themes"
+}

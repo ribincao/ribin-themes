@@ -1,0 +1,14 @@
+{
+  "name": "ribin-themes",
+  "description": "Animated desktop backdrops for Claude Code: Anthropic's example scenes plus my own.",
+  "owner": {
+    "name": "ribincao"
+  },
+  "plugins": [
+    {
+      "name": "ribin-themes",
+      "source": "./",
+      "description": "Animated backdrops for the Claude desktop app: Anthropic's 38 example scenes plus 12 of mine, with a /my-themes thumbnail picker."
+    }
+  ]
+}
