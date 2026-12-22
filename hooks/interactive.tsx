@@ -55,6 +55,20 @@ export function overShader(
       return <Shader module="./live/ink-mountains/scene.ts" values={values}>{still}</Shader>
     case 'sky-lanterns':
       return <Shader module="./live/sky-lanterns/scene.ts" values={values}>{still}</Shader>
+    case 'zen-garden':
+      return <Shader module="./live/zen-garden/scene.ts" values={values}>{still}</Shader>
+    case 'soap-bubble':
+      return <Shader module="./live/soap-bubble/scene.ts" values={values}>{still}</Shader>
+    case 'corkboard':
+      return <Shader module="./live/corkboard/scene.ts" values={values}>{still}</Shader>
+    case 'notebook':
+      return <Shader module="./live/notebook/scene.ts" values={values}>{still}</Shader>
+    case 'y2k-riverside':
+      return <Shader module="./live/y2k-riverside/scene.ts" values={values}>{still}</Shader>
+    case 'aurora':
+      return <Shader module="./live/aurora/scene.ts" values={values}>{still}</Shader>
+    case 'y2k-autumn':
+      return <Shader module="./live/y2k-autumn/scene.ts" values={values}>{still}</Shader>
   }
 
   // Reached only by a name with no case above, which the type checker refuses on this line.

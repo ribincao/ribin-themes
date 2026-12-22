@@ -1,15 +1,19 @@
 # ribin-themes
 
-Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 16 of my own and a `/my-themes` picker for them.
+Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 18 of my own and a `/my-themes` picker for them.
 
 ## Live scenes
 
-Four of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing.
+Eleven of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing.
 
 | | |
 |---|---|
 | **Event Horizon**<br>![Event Horizon](docs/gifs/event-horizon.gif) | **Rain on Glass**<br>![Rain on Glass](docs/gifs/rain-on-glass.gif) |
 | **Ink Mountains**<br>![Ink Mountains](docs/gifs/ink-mountains.gif) | **Sky Lanterns**<br>![Sky Lanterns](docs/gifs/sky-lanterns.gif) |
+| **Zen Garden**<br>![Zen Garden](docs/gifs/zen-garden.gif) | **Soap Bubble**<br>![Soap Bubble](docs/gifs/soap-bubble.gif) |
+| **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) | **Notebook**<br>![Notebook](docs/gifs/notebook.gif) |
+| **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) | **Aurora**<br>![Aurora](docs/gifs/aurora.gif) |
+| **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) | |
 
 | Scene | Your pointer | Claude works | A turn finishes | Claude waits on you |
 |---|---|---|---|---|
@@ -17,23 +21,28 @@ Four of mine are programs for the GPU. They answer the pointer, and they follow 
 | **Rain on Glass**: Taipei through a wet window | Wipes the mist; a press splashes a drop | It rains harder | Taipei 101 takes its next color | The tower's lights breathe |
 | **Ink Mountains**: a scroll painted in a real fluid, for light windows | The wet ink runs, then settles; a press lets ink fall | Wind goes through the mist | A plum blossom opens, up to fifteen | The seal glows |
 | **Sky Lanterns**: festival night on the river at Pingxi | A press lets a lantern go | More lanterns rise | Three go up together | The flames breathe |
+| **Zen Garden**: a dry garden in low sun, for light windows | Rakes the sand; a press sets rings in it | A rake smooths the garden again | A maple leaf falls | The candle breathes |
+| **Soap Bubble**: thin film, with real interference colors | Stirs the film; a press blows a bubble | The film runs faster | Three bubbles go up in a string | Its light breathes |
+| **Corkboard**: paper on pins, for light windows | Fans the cards; a press knocks the board | A draft lifts the cards | One more bulb lights, up to fifteen | Today's note glows |
+| **Notebook**: a page by a window, for light windows | Draws in pencil; press and drag for ink | The pencil writes in the margin | A stroke joins the count (正 is five) and the paper plane flies | The pink note lifts and glows |
+| **Y2K Riverside Night**: a pixel city that runs, for dark windows | A sparkler above, ripples below; a press in the sky fires a rocket | Cars fill the road | Three rockets | The lamps on the bank breathe |
+| **Aurora**: curtains of light over a lake | Draws the curtains aside; a press sends a burst along them, or rings over the lake | The storm builds | A wave crosses, and a star falls | The light turns violet |
+| **Y2K Autumn Night**: a pixel terrace in the wind | A lantern and a wind; a press throws leaves up | More wind, a bigger fire indoors | A gust and a falling star | The light in the house breathes |
 
 Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. Play them in a browser: clone the repo and open `docs/live/index.html`, one file that loads nothing and works offline.
 
-Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture traced from the scene shows instead.
+Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
 
-## The other twelve
+## The other seven
 
 | | |
 |---|---|
 | **Retro Desktop, Rain**<br>![Retro Desktop, Rain](docs/gifs/retro-desktop.gif) | **Retro Desktop, Snow Night**<br>![Retro Desktop, Snow Night](docs/gifs/retro-desktop-night.gif) |
 | **Digital Rain**<br>![Digital Rain](docs/gifs/digital-rain.gif) | **Rainy Window (ASCII)**<br>![Rainy Window (ASCII)](docs/gifs/ascii-rain-window.gif) |
-| **Lighthouse (ASCII)**<br>![Lighthouse (ASCII)](docs/gifs/ascii-lighthouse.gif) | **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) |
-| **Notebook**<br>![Notebook](docs/gifs/notebook.gif) | **Black Hole**<br>![Black Hole](docs/gifs/black-hole.gif) |
-| **Taipei 101 Fireworks**<br>![Taipei 101 Fireworks](docs/gifs/taipei-101.gif) | **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) |
-| **Aurora**<br>![Aurora](docs/gifs/aurora.gif) | **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) |
+| **Lighthouse (ASCII)**<br>![Lighthouse (ASCII)](docs/gifs/ascii-lighthouse.gif) | **Black Hole**<br>![Black Hole](docs/gifs/black-hole.gif) |
+| **Taipei 101 Fireworks**<br>![Taipei 101 Fireworks](docs/gifs/taipei-101.gif) | |
 
-The twelve: retro desktop with rain, retro desktop with snow at night, digital rain, a rainy window and a lighthouse drawn in ASCII characters, a corkboard and a notebook, a black hole, Taipei 101 fireworks, an aurora over snowy peaks, and two Y2K pixel-art nights (a riverside skyline and an autumn terrace). The cat in some of them is my cat, C++.
+The cat in some of them is my cat, C++.
 
 ## Install
 
@@ -46,8 +55,8 @@ In Claude Code:
 
 Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is installed, turn it off first: both register `/custom-theme`.
 
-- `/my-themes` opens a card with thumbnails of my 16 themes. Click one, or press its key (`a`, `s`, `d`, `f` for the live scenes; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
-- `/custom-theme` shows every theme, Anthropic's and mine.
+- `/my-themes` opens a card with thumbnails of my 18 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h` for the first row; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
+- `/custom-theme` shows every theme, Anthropic's and mine. Anthropic's own Aurora is `aurora-ridge` here, so that `aurora` is mine.
 - Themes draw in the desktop and mobile apps, not in the terminal.
 
 ## Build my themes yourself
@@ -61,10 +70,10 @@ claude plugin validate .
 ```
 
 - `tools/build-mine.mjs`: the list of my themes (titles, glass, colours), plus the digital rain and black hole scenes.
-- `tools/ascii.mjs`, `tools/paper.mjs`, `tools/scenes2.mjs`, `tools/scenes3.mjs`: the other scenes.
-- `tools/pixelize.py`: turns a pixel-art PNG into SVG colour blocks (`tools/pixel/`); the Y2K scenes are built from those.
+- `tools/ascii.mjs`, `tools/scenes2.mjs`: the other scenes. `tools/paper.mjs` and `tools/scenes3.mjs` draw the plates for four live scenes.
+- `tools/pixelize.py`: turns a pixel-art PNG into SVG colour blocks (`tools/pixel/`); the Y2K plates are built from those.
 - `preview/<id>.svg`: each scene on its own; open one in a browser to see it move.
-- `tools/record-gifs.mjs`: records `docs/gifs/<id>.gif` for the twelve, each scene behind a mock chat window (needs Chrome, ffmpeg and `playwright-core`; see the top of the file).
+- `tools/record-gifs.mjs`: records `docs/gifs/<id>.gif` for these seven, each scene behind a mock chat window (needs Chrome, ffmpeg and `playwright-core`; see the top of the file).
 
 The live scenes are written by hand, in `hooks/live/<id>/scene.ts`, against Claude Code's shader language. Everything beside them is built (needs Google Chrome; the GIFs need ffmpeg):
 
@@ -77,13 +86,15 @@ claude plugin validate .               # what each shader costs, and whether the
 claude plugin test .
 ```
 
+- `tools/live/plates.mjs`: the drawings four scenes are painted over. The shader reads its cards, notes and pixels from there, so where things stand in the drawing and in `scene.ts` must agree.
 - `tools/live/stage.mjs`: each scene's palette and what is staged for its still and its GIF.
-- `tools/live/compile.mjs`, `tools/live/player.js`: compile a scene to WebGL2 and play it in a browser. They cover the part of the language these four use; `validate` is the judge of what the app accepts.
+- `tools/live/compile.mjs`, `tools/live/player.js`: compile a scene to WebGL2 and play it in a browser. They cover the part of the language these scenes use; `validate` is the judge of what the app accepts.
 - `hooks/live/sounds.ts`: the sounds, as numbers.
 
 What to know before changing one:
 
 - Run `validate` after every edit: a scene can look right in a browser and still be refused for its cost. Scattered reads of a large texture cost the most, so lookups stay at 512 x 128 or smaller.
+- Work done once at the start counts too: Aurora's mountains took a second to walk on a weak GPU until their heights went into a 512 x 128 texture first.
 - The app freezes a scene that flashes a spot more than three times a second. Large dark shapes swept to and fro under the pointer are the usual cause; Ink Mountains thins its ink where it moves for this reason.
 - A Claude Code that does not know an event refuses the whole module, so the scenes follow the session through long-standing events (`turn.start`, `turn.complete`, `classic.PermissionRequest`, `classic.PostToolUse`), not the newer `session.state`.
 - No animals or people drawn in shader code: they look bad.

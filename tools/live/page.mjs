@@ -1,17 +1,24 @@
 #!/usr/bin/env node
-// Builds docs/live/index.html: the four live scenes, playable in an ordinary browser, in one file with nothing to load.
+// Builds docs/live/index.html: the live scenes, playable in an ordinary browser, in one file with nothing to load.
 //   node tools/live/page.mjs        (needs `acorn`; see record.mjs for the install line)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { MOCK_CSS, MOCK_HTML, SAYS, varsOf } from './mock.mjs'
-import { PLAYER, SCENES, programOf, root } from './stage.mjs'
+import { PLAYER, SCENES, plateOf, programOf, root } from './stage.mjs'
 
 const HINTS = {
   'event-horizon': 'Move to look around the hole. Press near the disk to drop gas in.',
   'rain-on-glass': 'Wipe the mist off the glass with the pointer. Press to splash a drop.',
   'ink-mountains': 'Drag the pointer through the mountains, then let them settle. Press to let ink fall.',
   'sky-lanterns': 'Press anywhere to let a lantern go.',
+  'zen-garden': 'Rake the sand with the pointer. Press to set a ring in it.',
+  'soap-bubble': 'Stir the film with the pointer. Press to blow a bubble.',
+  corkboard: 'Pass the pointer over the cards. Press to knock on the board.',
+  notebook: 'Move to draw in pencil. Press and drag for ink.',
+  'y2k-riverside': 'Press the sky for fireworks. Run the pointer over the water.',
+  aurora: 'Draw the curtains aside with the pointer. Press the sky, or the lake.',
+  'y2k-autumn': 'The pointer is a lantern, and a wind. Press to throw leaves up.',
 }
-const scenes = SCENES.map(s => ({ id: s.id, title: s.title, hint: HINTS[s.id], vars: varsOf(s), dark: s.window === 'dark', still: 'data:image/svg+xml;base64,' + readFileSync(`${root}/preview/${s.id}.svg`).toString('base64'), program: programOf(s.id) }))
+const scenes = SCENES.map(s => ({ id: s.id, title: s.title, hint: HINTS[s.id], vars: varsOf(s), dark: s.window === 'dark', hasPlate: s.hasPlate, still: 'data:image/svg+xml;base64,' + Buffer.from(plateOf(s) ?? readFileSync(`${root}/preview/${s.id}.svg`)).toString('base64'), program: programOf(s.id) }))
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c')
 
 const app = () => {
@@ -31,7 +38,9 @@ const app = () => {
     say('idle'); $('play').hidden = wants
     if (!wants) return
     try {
-      const p = new Player(c, now.program); window.P = p; player = p; await fit(); if (mine !== load) return
+      let art
+      if (now.hasPlate) { art = new Image(); art.src = now.still; await art.decode(); if (mine !== load) return }
+      const p = new Player(c, now.program, art); window.P = p; player = p; await fit(); if (mine !== load) return
       say(state); c.style.opacity = 1
     } catch (e) { player = null; $('hint').textContent = 'This browser cannot play the scene, so its still picture shows, as it would in the app.'; console.warn(e) }
   }

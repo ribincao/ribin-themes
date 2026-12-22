@@ -5,10 +5,12 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as acorn from 'acorn'
 import { compile } from './compile.mjs'
+import { PLATES } from './plates.mjs'
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-/** Each step is [seconds, what, ...]: set a value, or move, press, lift, leave (x and y from 0 to 1, y up). */
+/** A scene that `hasPlate` is painted over a drawing of its own (see plates.mjs), which is then its still.
+ *  Each step is [seconds, what, ...]: set a value, or move, press, lift, leave (x and y from 0 to 1, y up). */
 export const SCENES = [
   {
     id: 'event-horizon', title: 'Event Horizon', window: 'dark', glass: { blur: 3, tint: '#08070d', opacity: 0.42 },
@@ -38,8 +40,63 @@ export const SCENES = [
     roles: { accent: '#ff8a4c', danger: '#ff6257', success: '#79bd84', warning: '#e8b04a', pro: '#b08cff' },
     gray: { 'surface-0': '#0c0914', 'surface-1': '#130f1d', 'surface-2': '#1a1526', 'surface-3': '#211b2f', 'text-primary': '#f7efe6', 'text-secondary': '#d6cabf', 'text-muted': '#aba098' },
   },
+  {
+    id: 'zen-garden', title: 'Zen Garden', window: 'light', glass: { blur: 2, tint: '#f3ead8', opacity: 0.42 },
+    still: { until: 8, ev: [[0, 'set', 'turns', 5], [1, 'press', 0.17, 0.35], [3, 'press', 0.86, 0.3]] },
+    film: { lead: 5, ev: [[1, 'set', 'turns', 3], [5, 'move', 0.8, 0.8], [5.1, 'glide', 0.93, 0.55, 0.9], [6, 'glide', 0.82, 0.3, 0.9], [7.1, 'press', 0.9, 0.32], [7.6, 'leave'], [7.7, 'set', 'busy', 1], [9.4, 'set', 'turns', 4]] },
+    roles: { accent: '#a8502a', danger: '#a8322a', success: '#4f7348', warning: '#8f640f', pro: '#5b5f86' },
+    gray: { 'surface-0': '#ebe1cc', 'surface-1': '#f3ead8', 'surface-2': '#f9f3e5', 'surface-3': '#f9f3e5', 'text-primary': '#262019', 'text-secondary': '#4e453a', 'text-muted': '#675c4d' },
+  },
+  {
+    id: 'soap-bubble', title: 'Soap Bubble', window: 'dark', glass: { blur: 3, tint: '#0a0a12', opacity: 0.42 },
+    still: { until: 9, ev: [[4, 'press', 0.16, 0.3], [6, 'set', 'turns', 1], [6.6, 'press', 0.88, 0.62]] },
+    film: { lead: 4, ev: [[1, 'set', 'busy', 1], [4.1, 'move', 0.6, 0.8], [4.3, 'glide', 0.88, 0.6, 1.2], [5.7, 'press', 0.88, 0.45], [6.6, 'press', 0.13, 0.4], [7.6, 'set', 'turns', 1]] },
+    roles: { accent: '#d59bff', danger: '#ff6b80', success: '#6cc7a4', warning: '#e5b653', pro: '#8fa2ff' },
+    gray: { 'surface-0': '#09090f', 'surface-1': '#0f0f18', 'surface-2': '#161621', 'surface-3': '#1d1d2b', 'text-primary': '#f3f1fa', 'text-secondary': '#cdcadb', 'text-muted': '#a19eb3' },
+  },
+  {
+    id: 'corkboard', title: 'Corkboard', window: 'light', hasPlate: true, glass: { blur: 2, tint: '#f3ecdc', opacity: 0.3 },
+    still: { until: 4, ev: [[0, 'set', 'turns', 15]] },
+    film: { lead: 3, ev: [[0, 'set', 'turns', 5], [3.3, 'move', 0.76, 0.75], [3.4, 'glide', 0.95, 0.62, 0.5], [4, 'glide', 0.78, 0.45, 0.5], [4.6, 'glide', 0.95, 0.3, 0.6], [5.6, 'press', 0.92, 0.42], [6, 'set', 'busy', 1], [7.6, 'set', 'turns', 7]] },
+    roles: { accent: '#a94a2f', danger: '#b02f2a', success: '#3f7551', warning: '#8f640f', pro: '#3f5c9a' },
+    gray: { 'surface-0': '#ece2cc', 'surface-1': '#f4ecda', 'surface-2': '#faf5e8', 'surface-3': '#faf5e8', 'text-primary': '#2a2119', 'text-secondary': '#51453a', 'text-muted': '#695c4d' },
+  },
+  {
+    id: 'notebook', title: 'Notebook', window: 'light', hasPlate: true, glass: { blur: 2, tint: '#f6f4ee', opacity: 0.36 },
+    still: { until: 4, ev: [[0, 'set', 'turns', 8]] },
+    film: { lead: 3, ev: [[0, 'set', 'turns', 6], [3.1, 'move', 0.05, 0.6], [3.2, 'glide', 0.14, 0.72, 0.3], [3.5, 'glide', 0.05, 0.75, 0.3], [3.8, 'glide', 0.15, 0.58, 0.35], [4.2, 'glide', 0.06, 0.62, 0.3], [4.6, 'set', 'busy', 1], [4.8, 'leave'], [7, 'set', 'turns', 7]] },
+    roles: { accent: '#2f5fae', danger: '#b5302e', success: '#3c7650', warning: '#8c6410', pro: '#6a50a0' },
+    gray: { 'surface-0': '#ecebe5', 'surface-1': '#f5f3ed', 'surface-2': '#fbfaf6', 'surface-3': '#fbfaf6', 'text-primary': '#212329', 'text-secondary': '#454954', 'text-muted': '#5c606c' },
+  },
+  {
+    id: 'y2k-riverside', title: 'Y2K Riverside', window: 'dark', hasPlate: true, glass: { blur: 3, tint: '#0f0930', opacity: 0.42 },
+    still: { until: 6, ev: [[0, 'set', 'busy', 1], [2.6, 'set', 'turns', 1]] },
+    film: { lead: 3, ev: [[1, 'set', 'busy', 1], [3.4, 'press', 0.86, 0.8], [4.6, 'press', 0.14, 0.72], [5.1, 'move', 0.14, 0.7], [5.2, 'glide', 0.2, 0.28, 0.6], [6.2, 'set', 'turns', 1]] },
+    roles: { accent: '#ff7ac8', danger: '#ff6478', success: '#62cfa6', warning: '#f0bf58', pro: '#8ea0ff' },
+    gray: { 'surface-0': '#0d0827', 'surface-1': '#140d36', 'surface-2': '#1b1344', 'surface-3': '#231a53', 'text-primary': '#f4f0ff', 'text-secondary': '#d0c8ea', 'text-muted': '#a9a0c8' },
+  },
+  {
+    id: 'aurora', title: 'Aurora', window: 'dark', glass: { blur: 3, tint: '#07111c', opacity: 0.42 },
+    still: { until: 8, ev: [[2, 'set', 'busy', 1]] },
+    film: { lead: 3, ev: [[2, 'set', 'busy', 1], [3.2, 'move', 0.6, 0.7], [3.3, 'glide', 0.9, 0.75, 0.8], [4.6, 'press', 0.82, 0.7], [5.6, 'press', 0.3, 0.16], [6.4, 'set', 'turns', 1]] },
+    roles: { accent: '#5fdc9f', danger: '#ff6f78', success: '#62c795', warning: '#e4b758', pro: '#a894ff' },
+    gray: { 'surface-0': '#060d15', 'surface-1': '#0c1620', 'surface-2': '#121f2b', 'surface-3': '#192937', 'text-primary': '#edf6f4', 'text-secondary': '#c3d2d3', 'text-muted': '#97a9ae' },
+  },
+  {
+    id: 'y2k-autumn', title: 'Y2K Autumn', window: 'dark', hasPlate: true, glass: { blur: 3, tint: '#140f1c', opacity: 0.46 },
+    still: { until: 7, ev: [[0, 'set', 'busy', 1]] },
+    film: { lead: 4, ev: [[2, 'set', 'busy', 1], [4.1, 'move', 0.1, 0.3], [4.2, 'glide', 0.24, 0.55, 0.7], [5.1, 'press', 0.2, 0.4], [6, 'glide', 0.88, 0.3, 0.8], [6.9, 'set', 'turns', 1]] },
+    roles: { accent: '#ff9a3c', danger: '#ff6a58', success: '#86bd6e', warning: '#f0b84a', pro: '#93a5ff' },
+    gray: { 'surface-0': '#110c16', 'surface-1': '#19121f', 'surface-2': '#221929', 'surface-3': '#2b2033', 'text-primary': '#fbf1e6', 'text-secondary': '#dccdc1', 'text-muted': '#b1a198' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
+/** The drawing under a scene, with the size an <img> needs to draw it sharp. */
+export const plateOf = s => {
+  if (!s.hasPlate) return undefined
+  const svg = PLATES[s.id](), [, w, h] = /viewBox="0 0 (\d+) (\d+)"/.exec(svg)
+  return svg.replace(/^<svg ([^>]*)>/, (_, a) => `<svg ${a.replace(/ (width|height)="[^"]*"/g, '')} width="1600" height="${Math.round((1600 * h) / w)}">`)
+}
 export const PLAYER = readFileSync(`${root}/tools/live/player.js`, 'utf8').replace('export class', 'window.Player = class')
 
 /** A Chrome with a player in it. `run` plays the staged steps to `until` at 30 frames a second. */
@@ -52,8 +109,10 @@ export async function openPlayer() {
       const page = await browser.newPage({ viewport: { width: w, height: h }, colorScheme: s.window })
       page.on('pageerror', e => { throw e })
       await page.setContent(html); await page.addScriptTag({ content: PLAYER })
-      await page.evaluate(async ([program, w, h]) => {
-        const P = window.P = new window.Player(document.getElementById('c'), program); await P.resize(w, h, 1)
+      await page.evaluate(async ([program, w, h, plate]) => {
+        let still
+        if (plate) { still = new Image(); still.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plate); await still.decode() }
+        const P = window.P = new window.Player(document.getElementById('c'), program, still); await P.resize(w, h, 1)
         window.play = (until, ev) => {
           const todo = window.todo ??= [...ev]
           while (P.time < until - 1e-4) {
@@ -67,7 +126,7 @@ export async function openPlayer() {
             P.step(1 / 30)
           }
         }
-      }, [programOf(s.id), w, h])
+      }, [programOf(s.id), w, h, plateOf(s)])
       return page
     },
     run: (page, { until, ev }) => page.evaluate(([u, e]) => window.play(u, e), [until, ev]),

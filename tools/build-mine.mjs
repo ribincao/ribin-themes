@@ -4,6 +4,7 @@
 // - Uses the retro desktop scenes (day with rain, night with snow) snapshotted from my
 //   claude-xp-theme into tools/desktop-scenes.json.
 // - Generates two scenes here: digital rain and the deep-space black hole.
+// - Corkboard, Notebook, Aurora and the two Y2K nights are live scenes now: see tools/live/.
 //
 // Every SVG id has a hyphen: the desktop app silently strips ids that match built-in
 // web names (`open`, `clear`, ...), which breaks anything that references them.
@@ -14,9 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { catWindow, lighthouse } from './ascii.mjs'
-import { corkboard, notebook } from './paper.mjs'
-import { taipei101, aurora } from './scenes2.mjs'
-import { y2kRiverside, y2kAutumn } from './scenes3.mjs'
+import { taipei101 } from './scenes2.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const LIMIT = 125_000
@@ -183,13 +182,8 @@ const entries = [
   { id: 'digital-rain', title: 'Digital Rain', blurb: 'Falling green katakana and digits in two depths on near-black glass.', window: 'dark', glass: DARK_GLASS('#04110a'), svg: digitalRain() },
   { id: 'ascii-rain-window', title: 'Rainy Window (ASCII)', blurb: 'In characters: C++ naps on the sill while rain runs down the glass and a mug steams.', window: 'dark', glass: { blur: 3, tint: '#0b1020', opacity: 0.35 }, svg: catWindow() },
   { id: 'ascii-lighthouse', title: 'Lighthouse (ASCII)', blurb: 'In characters: a lighthouse beam sweeps the night sky as waves roll in below the cliff.', window: 'dark', glass: { blur: 3, tint: '#060a17', opacity: 0.35 }, svg: lighthouse() },
-  { id: 'corkboard', title: 'Corkboard', blurb: 'A scrapbook corkboard: polaroids, a C++ sketch, stamps and a ticket pinned around a torn paper sheet.', window: 'light', glass: { blur: 2, tint: '#f3ecdc', opacity: 0.25 }, svg: corkboard() },
-  { id: 'notebook', title: 'Notebook', blurb: 'Lined notebook paper: margin doodles, a C++ sticky note that blinks, tallies and a to-do list.', window: 'light', glass: { blur: 2, tint: '#f6f4ee', opacity: 0.25 }, svg: notebook() },
   { id: 'black-hole', title: 'Black Hole', blurb: 'A glowing accretion disk spins around a black hole while the Earth and Moon drift below.', window: 'dark', glass: { blur: 3, tint: '#06060f', opacity: 0.35 }, svg: blackHole() },
   { id: 'taipei-101', title: 'Taipei 101 Fireworks', blurb: 'New Year over Taipei: fireworks bloom around Taipei 101 above a twinkling skyline.', window: 'dark', glass: { blur: 3, tint: '#0b1030', opacity: 0.35 }, svg: taipei101() },
-  { id: 'y2k-riverside', title: 'Y2K Riverside Night', blurb: 'Millennium-era pixel art: a neon skyline across the river, lamps glowing on the bank, stars twinkling.', window: 'dark', glass: { blur: 3, tint: '#140c3a', opacity: 0.35 }, svg: y2kRiverside() },
-  { id: 'aurora', title: 'Aurora', blurb: 'Green and violet aurora ribbons drift over snowy peaks and a still lake; a shooting star passes.', window: 'dark', glass: { blur: 3, tint: '#071226', opacity: 0.35 }, svg: aurora() },
-  { id: 'y2k-autumn', title: 'Y2K Autumn Night', blurb: 'Millennium-era pixel art: a full moon over a hillside terrace, maple leaves falling, warm light in the windows.', window: 'dark', glass: { blur: 3, tint: '#0d1636', opacity: 0.35 }, svg: y2kAutumn() },
 ]
 
 mkdirSync(resolve(root, 'hooks/mine'), { recursive: true })

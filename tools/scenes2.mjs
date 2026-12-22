@@ -65,29 +65,3 @@ export function taipei101() {
     `<style>${css}</style><rect width="${W}" height="${H}" fill="url(#tp-sky)"/><rect width="${W}" height="${H}" fill="url(#tp-haze)"/>` +
     stars(rnd, 120, 500, 'tp') + fw + city + windows + tower + `</svg>`
 }
-
-// ------------------------------------------------------------- aurora over snowy peaks
-export function aurora() {
-  const rnd = rng(42)
-  const ribbon = (y, amp, color, cls) => {
-    let d = `M-200 ${y}`
-    for (let x = -200; x <= W + 200; x += 100) d += ` Q${x + 50} ${y + (x / 100 % 2 ? amp : -amp)} ${x + 100} ${y}`
-    return `<path d="${d}" stroke="url(#au-${color})" stroke-width="90" fill="none" filter="url(#au-blur)" class="${cls}"/>`
-  }
-  const ribbons = ribbon(170, 50, 'green', 'au-a') + ribbon(240, 40, 'teal', 'au-b') + ribbon(130, 35, 'violet', 'au-c')
-  const peaks = `<path d="M0 640L140 470L260 560L420 400L560 540L700 460L860 590L1000 430L1160 560L1300 410L1460 540L1600 470V720H0Z" fill="#1b2a44"/>` +
-    `<path d="M140 470L175 512L160 520L195 535L215 520L260 560L140 470M420 400L460 448L440 455L485 470L500 455L560 540L420 400M1000 430L1040 478L1020 485L1065 500L1080 485L1160 560L1000 430M1300 410L1345 462L1325 470L1370 485L1385 470L1460 540L1300 410" fill="#e9f1fb"/>` +
-    `<path d="M0 640L140 470L260 560L420 400L560 540L700 460L860 590L1000 430L1160 560L1300 410L1460 540L1600 470" stroke="#cfe0f5" stroke-width="1.5" fill="none" opacity=".5"/>`
-  const lake = `<rect y="720" width="${W}" height="180" fill="#0c1628"/><g transform="translate(0 1440) scale(1 -1)" opacity=".28">${ribbons}</g>` +
-    [0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M${120 + i * 210} ${760 + (i % 3) * 30}h${80 + (i % 2) * 40}" stroke="#7fb8d8" stroke-width="1.6" opacity=".35"/>`).join('')
-  const css = '@keyframes au-drift{0%,100%{transform:translateX(0) scaleY(1)}50%{transform:translateX(-80px) scaleY(1.18)}}' +
-    '.au-a{animation:au-drift 18s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.au-b{animation:au-drift 24s ease-in-out infinite 3s;transform-box:fill-box;transform-origin:center}.au-c{animation:au-drift 30s ease-in-out infinite 7s;transform-box:fill-box;transform-origin:center}' +
-    '@keyframes au-shoot{0%,90%{transform:translate(0,0);opacity:0}91%{opacity:1}97%{transform:translate(-420px,180px);opacity:0}100%{opacity:0}}.au-shoot{animation:au-shoot 14s ease-in infinite}' + twinkleCss('au') + REDUCED
-  return svgOpen + `<defs><linearGradient id="au-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030714"/><stop offset=".55" stop-color="#0a1a30"/><stop offset="1" stop-color="#14304a"/></linearGradient>` +
-    `<linearGradient id="au-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dffb0" stop-opacity="0"/><stop offset=".5" stop-color="#3dffb0" stop-opacity=".55"/><stop offset="1" stop-color="#3dffb0" stop-opacity="0"/></linearGradient>` +
-    `<linearGradient id="au-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd6ff" stop-opacity="0"/><stop offset=".5" stop-color="#4fd6ff" stop-opacity=".35"/><stop offset="1" stop-color="#4fd6ff" stop-opacity="0"/></linearGradient>` +
-    `<linearGradient id="au-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07cff" stop-opacity="0"/><stop offset=".5" stop-color="#b07cff" stop-opacity=".4"/><stop offset="1" stop-color="#b07cff" stop-opacity="0"/></linearGradient>` +
-    `<filter id="au-blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter></defs>` +
-    `<style>${css}</style><rect width="${W}" height="${H}" fill="url(#au-sky)"/>` + stars(rnd, 160, 600, 'au') + ribbons +
-    `<g class="au-shoot"><path d="M1450 70l-110 45" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>` + peaks + lake + `</svg>`
-}

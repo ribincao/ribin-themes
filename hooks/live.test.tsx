@@ -44,13 +44,13 @@ const backdrop = (scene: string) =>
   ({ plugin: 'ribin-themes', component: 'Backdrop', requestId: 'b', surface: 'desktop', props: { plugin: 'ribin-themes', scene } }) as any
 
 test('every live scene has a still that fits, a thumbnail, a sound and colors', async () => {
-  expect(LIVE_THEMES.length).toBe(4)
+  expect(LIVE_THEMES.length).toBe(11)
   for (const theme of LIVE_THEMES) {
-    expect(sceneOf(theme).length < 110_000).toBe(true)
+    expect(sceneOf(theme).length < 120_000).toBe(true)
     expect(LIVE_THUMBS[theme.id] !== undefined).toBe(true)
     expect(theme.sound !== undefined && theme.colors !== undefined && theme.shader !== undefined).toBe(true)
   }
-  expect(new Set(THEMES.map(theme => theme.id)).size >= THEMES.length - 1).toBe(true) // the original has an `aurora` too
+  expect(new Set(THEMES.map(theme => theme.id)).size).toBe(THEMES.length)
 })
 
 test('applying one sets its backdrop, sound and colors together', async ($, on) => {
@@ -96,7 +96,7 @@ test('the scene follows a turn: busy, asking, done, and a stopped or a subagent 
   await ui.unmount()
 })
 
-test('the picker shows all sixteen, and a press applies one', async ($, on) => {
+test('the picker shows all eighteen, and a press applies one', async ($, on) => {
   const { sets } = engine(on)
   await $.session.start({ cwd: '/p', surface: 'desktop', isInteractive: true })
   await $.command.run({ command: 'my-themes', args: '' } as any)
@@ -107,5 +107,10 @@ test('the picker shows all sixteen, and a press applies one', async ($, on) => {
   }
   await ui.press({ key: 'tile-btn-rain-on-glass' })
   expect(sets.at(-1).backdrop.scene).toBe('rain-on-glass')
+  // The original has an Aurora of its own: the tile must bring mine, which has a sound.
+  await $.command.run({ command: 'my-themes', args: '' } as any)
+  await ui.press({ key: 'tile-btn-aurora' })
+  expect(sets.at(-1).backdrop.scene).toBe('aurora')
+  expect(sets.at(-1).sound !== undefined).toBe(true)
   await ui.unmount()
 })

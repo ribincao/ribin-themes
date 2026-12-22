@@ -42,7 +42,18 @@ export type ShaderScene =
   | LiveScene
 
 /** ribin-themes: my scenes under ./live, whose shaders also follow what Claude is doing. */
-export type LiveScene = 'event-horizon' | 'rain-on-glass' | 'ink-mountains' | 'sky-lanterns'
+export type LiveScene =
+  | 'event-horizon'
+  | 'rain-on-glass'
+  | 'ink-mountains'
+  | 'sky-lanterns'
+  | 'zen-garden'
+  | 'soap-bubble'
+  | 'corkboard'
+  | 'notebook'
+  | 'y2k-riverside'
+  | 'aurora'
+  | 'y2k-autumn'
 
 /** One theme: what the card and the list say, the glass over it, and its scene: a function that builds one SVG. The SVG's
  *  own CSS animates it, or it is a still that a shader plays over (see ./interactive). A scene says whether it is dark or
@@ -234,8 +245,9 @@ export const THEMES: readonly Theme[] = [
     scene: deepWaterSvg,
   },
   {
-    id: 'aurora',
-    title: 'Aurora',
+    // ribin-themes: `aurora` in the original. My own has that name, and two of one id left mine out of reach.
+    id: 'aurora-ridge',
+    title: 'Aurora Ridge',
     blurb: 'Northern lights swaying over a dark ridge',
     window: 'dark',
     glass: { blur: 18, tint: '#14123a', opacity: 0.3 },

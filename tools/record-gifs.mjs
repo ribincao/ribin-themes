@@ -30,7 +30,7 @@ const want = process.argv.slice(2)
 // a firework) land inside the 6 seconds.
 // Fewer palette colours for scenes that are nearly one hue, to keep every GIF under 5 MB.
 const COLORS = { 'digital-rain': 32 }
-const START = { 'y2k-riverside': 9.5, 'y2k-autumn': 8, aurora: 6.5, 'black-hole': 2, 'taipei-101': 0.5 }
+const START = { 'black-hole': 2, 'taipei-101': 0.5 }
 
 const hexA = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')

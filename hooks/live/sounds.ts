@@ -84,3 +84,135 @@ export const SKY_LANTERNS_SOUND: Sound = {
     error: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['E3'], glide: -5, attack: 0.01, release: 0.6, gain: 0.34 }] },
   },
 }
+
+/** A walled garden: hardly any wind, a bamboo pipe that tips over now and then, and a bowl that rings when work is done. */
+export const ZEN_GARDEN_SOUND: Sound = {
+  ambience: {
+    reverb: 0.35,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.16, filter: { type: 'bandpass', hz: 620, to: 980 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'triangle', notes: [310, 345], scatter: 0.05, glide: -4, attack: 0.002, release: 0.07, gain: 0.2 },
+      { wave: 'sine', notes: ['D5', 'A5'], scatter: 0.03, attack: 0.03, release: 1.2, gain: 0.05 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.2, layers: [{ wave: 'white', attack: 0.02, release: 0.16, gain: 0.24, filter: { type: 'bandpass', hz: 2600, to: 1700 } }] },
+    send: { reverb: 0.2, layers: [{ wave: 'white', attack: 0.05, release: 0.3, gain: 0.2, filter: { type: 'bandpass', hz: 1500, to: 2700 } }] },
+    done: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['D4', 'A4'], step: 0.02, attack: 0.006, release: 1.2, gain: 0.22 }] },
+    ask: { reverb: 0.25, layers: [{ wave: 'triangle', notes: [330, 330], step: 0.17, glide: -4, attack: 0.002, release: 0.09, gain: 0.45 }] },
+    error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: [165], glide: -5, attack: 0.003, release: 0.4, gain: 0.4 }] },
+  },
+}
+
+/** Glass notes with a slow wobble, very soft: something thin, holding. */
+export const SOAP_BUBBLE_SOUND: Sound = {
+  ambience: {
+    reverb: 0.5,
+    layers: [
+      { wave: 'sine', notes: ['E3', 'B3'], drone: true, gain: 0.09, tremolo: { hz: 0.125, depth: 0.5 } },
+      { wave: 'pink', drone: true, gain: 0.08, filter: { type: 'bandpass', hz: 1400, to: 2300 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'sine', notes: ['E5', 'F#5', 'G#5', 'B5', 'C#6'], scatter: 0.09, glide: 0.4, attack: 0.05, release: 1.1, gain: 0.06 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.3, layers: [{ wave: 'sine', notes: [420, 500, 590, 700], glide: 9, attack: 0.012, release: 0.14, gain: 0.32 }] },
+    send: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['B4', 'E5'], step: 0.08, glide: 3, attack: 0.01, release: 0.2, gain: 0.22 }] },
+    done: { reverb: 0.5, layers: [{ wave: 'sine', notes: [480, 620, 800], step: 0.13, glide: 8, attack: 0.01, release: 0.3, gain: 0.24 }] },
+    ask: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['E4', 0, 'G#4'], step: 0.12, glide: 1, attack: 0.01, release: 0.25, gain: 0.32 }] },
+    error: { reverb: 0.3, layers: [{ wave: 'sine', notes: [300], glide: -12, attack: 0.003, release: 0.2, gain: 0.36 }] },
+  },
+}
+
+/** A quiet room: its air, a card that lifts and settles, pins and paper. */
+export const CORKBOARD_SOUND: Sound = {
+  ambience: {
+    reverb: 0.1,
+    layers: [
+      { wave: 'brown', drone: true, gain: 0.16, filter: { type: 'lowpass', hz: 220 }, tremolo: { hz: 0.0625, depth: 0.3 } },
+      { wave: 'white', scatter: 0.08, attack: 0.05, release: 0.18, gain: 0.05, filter: { type: 'bandpass', hz: 2300, to: 3300 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.1, layers: [{ wave: 'triangle', notes: [180, 205, 230], glide: -8, attack: 0.002, release: 0.06, gain: 0.45 }, { wave: 'white', attack: 0.002, release: 0.03, gain: 0.12, filter: { type: 'bandpass', hz: 2400 } }] },
+    send: { reverb: 0.1, layers: [{ wave: 'white', attack: 0.03, release: 0.16, gain: 0.24, filter: { type: 'bandpass', hz: 1900, to: 3600 } }] },
+    done: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['C5', 'E5', 'G5'], step: 0.1, attack: 0.004, release: 0.45, gain: 0.14 }] },
+    ask: { reverb: 0.15, layers: [{ wave: 'triangle', notes: [260, 260], step: 0.12, glide: -6, attack: 0.002, release: 0.05, gain: 0.46 }] },
+    error: { reverb: 0.15, layers: [{ wave: 'triangle', notes: [130], glide: -7, attack: 0.002, release: 0.22, gain: 0.45 }] },
+  },
+}
+
+/** A desk by an open window: leaves outside, and a pencil now and then. */
+export const NOTEBOOK_SOUND: Sound = {
+  ambience: {
+    reverb: 0.1,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.15, filter: { type: 'bandpass', hz: 1100, to: 1700 }, tremolo: { hz: 0.125, depth: 0.5 } },
+      { wave: 'white', scatter: 0.12, attack: 0.02, release: 0.09, gain: 0.05, filter: { type: 'bandpass', hz: 3400, to: 2600 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.08, layers: [{ wave: 'white', attack: 0.006, release: 0.08, gain: 0.26, filter: { type: 'bandpass', hz: 3300, to: 2300 } }] },
+    send: { reverb: 0.1, layers: [{ wave: 'white', attack: 0.04, release: 0.2, gain: 0.22, filter: { type: 'bandpass', hz: 1500, to: 3400 } }] },
+    done: { reverb: 0.15, layers: [{ wave: 'white', attack: 0.008, release: 0.09, gain: 0.28, filter: { type: 'bandpass', hz: 3000, to: 2100 } }, { wave: 'triangle', notes: ['G4', 'C5'], step: 0.13, attack: 0.004, release: 0.35, gain: 0.13 }] },
+    ask: { reverb: 0.1, layers: [{ wave: 'triangle', notes: [440, 440], step: 0.12, glide: -9, attack: 0.002, release: 0.045, gain: 0.44 }] },
+    error: { reverb: 0.12, layers: [{ wave: 'white', attack: 0.004, release: 0.28, gain: 0.26, filter: { type: 'bandpass', hz: 1500, to: 600 } }] },
+  },
+}
+
+/** The river from the railing, and a console from about the year 2000: square waves, kept low. */
+export const Y2K_RIVERSIDE_SOUND: Sound = {
+  ambience: {
+    reverb: 0.3,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.2, filter: { type: 'bandpass', hz: 480, to: 760 }, tremolo: { hz: 0.125, depth: 0.4 } },
+      { wave: 'brown', drone: true, gain: 0.18, filter: { type: 'lowpass', hz: 190 } },
+      { wave: 'square', notes: ['A3', 'C4', 'E4', 'G4', 'B4'], scatter: 0.07, attack: 0.02, release: 0.7, gain: 0.03, filter: { type: 'lowpass', hz: 900 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.3, layers: [{ wave: 'white', attack: 0.004, release: 0.35, gain: 0.26, filter: { type: 'lowpass', hz: 1700, to: 300 } }, { wave: 'square', notes: ['E4', 'G4', 'A4'], glide: 7, attack: 0.004, release: 0.1, gain: 0.06, filter: { type: 'lowpass', hz: 1600 } }] },
+    send: { reverb: 0.2, layers: [{ wave: 'square', notes: ['A4', 'E5'], step: 0.06, attack: 0.003, release: 0.08, gain: 0.08, filter: { type: 'lowpass', hz: 2200 } }] },
+    done: { reverb: 0.35, layers: [{ wave: 'square', notes: ['A4', 'C5', 'E5', 'A5'], step: 0.08, attack: 0.003, release: 0.22, gain: 0.08, filter: { type: 'lowpass', hz: 2400 } }] },
+    ask: { reverb: 0.2, layers: [{ wave: 'square', notes: ['E4', 0, 'A4'], step: 0.09, attack: 0.003, release: 0.1, gain: 0.12, filter: { type: 'lowpass', hz: 1700 } }] },
+    error: { reverb: 0.2, layers: [{ wave: 'square', notes: ['C4', 'G3'], step: 0.12, attack: 0.003, release: 0.2, gain: 0.11, filter: { type: 'lowpass', hz: 1100 } }] },
+  },
+}
+
+/** Cold air over a lake, a chord that never quite resolves, and ice, far off. */
+export const AURORA_SOUND: Sound = {
+  ambience: {
+    reverb: 0.6,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.16, filter: { type: 'bandpass', hz: 340, to: 620 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'sine', notes: ['G2', 'D3'], drone: true, gain: 0.12, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'sine', notes: ['B4', 'D5', 'F#5', 'A5'], scatter: 0.06, glide: 0.5, attack: 0.4, release: 1.2, gain: 0.06 },
+      { wave: 'sine', notes: [1500, 1900], scatter: 0.03, glide: -14, attack: 0.002, release: 0.16, gain: 0.05 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['G4', 'B4', 'D5', 'F#5'], glide: 2, attack: 0.05, release: 0.8, gain: 0.2 }] },
+    send: { reverb: 0.4, layers: [{ wave: 'pink', attack: 0.06, release: 0.35, gain: 0.26, filter: { type: 'bandpass', hz: 700, to: 2100 } }] },
+    done: { reverb: 0.6, layers: [{ wave: 'sine', notes: ['G3', 'D4', 'B4'], step: 0.16, attack: 0.04, release: 1.1, gain: 0.18 }] },
+    ask: { reverb: 0.35, layers: [{ wave: 'sine', notes: ['D4', 0, 'F#4'], step: 0.13, glide: 1, attack: 0.012, release: 0.28, gain: 0.32 }] },
+    error: { reverb: 0.4, layers: [{ wave: 'sine', notes: ['G3'], glide: -5, attack: 0.012, release: 0.7, gain: 0.32 }] },
+  },
+}
+
+/** Crickets, dry leaves, and a fire behind the glass. */
+export const Y2K_AUTUMN_SOUND: Sound = {
+  ambience: {
+    reverb: 0.2,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.2, filter: { type: 'bandpass', hz: 700, to: 1300 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'crackle', drone: true, gain: 0.08, filter: { type: 'lowpass', hz: 1500 } },
+      { wave: 'triangle', notes: [3900, 3900, 4050], scatter: 0.25, attack: 0.01, release: 0.05, gain: 0.018 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.15, layers: [{ wave: 'white', attack: 0.015, release: 0.24, gain: 0.26, filter: { type: 'bandpass', hz: 3000, to: 1500 } }] },
+    send: { reverb: 0.2, layers: [{ wave: 'square', notes: ['D4', 'A4'], step: 0.07, attack: 0.003, release: 0.09, gain: 0.08, filter: { type: 'lowpass', hz: 1900 } }] },
+    done: { reverb: 0.35, layers: [{ wave: 'square', notes: ['D4', 'F#4', 'A4', 'D5'], step: 0.1, attack: 0.003, release: 0.24, gain: 0.08, filter: { type: 'lowpass', hz: 2000 } }] },
+    ask: { reverb: 0.15, layers: [{ wave: 'triangle', notes: [240, 0, 240], step: 0.1, glide: -5, attack: 0.002, release: 0.07, gain: 0.46 }] },
+    error: { reverb: 0.2, layers: [{ wave: 'square', notes: ['D4', 'G#3'], step: 0.12, attack: 0.003, release: 0.2, gain: 0.11, filter: { type: 'lowpass', hz: 1000 } }] },
+  },
+}

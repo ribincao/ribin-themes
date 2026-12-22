@@ -5,13 +5,8 @@ import { retroDesktopNightSvg } from './retro-desktop-night'
 import { digitalRainSvg } from './digital-rain'
 import { asciiRainWindowSvg } from './ascii-rain-window'
 import { asciiLighthouseSvg } from './ascii-lighthouse'
-import { corkboardSvg } from './corkboard'
-import { notebookSvg } from './notebook'
 import { blackHoleSvg } from './black-hole'
 import { taipei101Svg } from './taipei-101'
-import { y2kRiversideSvg } from './y2k-riverside'
-import { auroraSvg } from './aurora'
-import { y2kAutumnSvg } from './y2k-autumn'
 
 /** My themes, appended to THEMES in ../themes.ts. */
 export const MY_THEMES: Theme[] = [
@@ -20,11 +15,6 @@ export const MY_THEMES: Theme[] = [
   { id: "digital-rain", title: "Digital Rain", blurb: "Falling green katakana and digits in two depths on near-black glass.", window: "dark", glass: {"blur":10,"tint":"#04110a","opacity":0.5}, scene: () => digitalRainSvg },
   { id: "ascii-rain-window", title: "Rainy Window (ASCII)", blurb: "In characters: C++ naps on the sill while rain runs down the glass and a mug steams.", window: "dark", glass: {"blur":3,"tint":"#0b1020","opacity":0.35}, scene: () => asciiRainWindowSvg },
   { id: "ascii-lighthouse", title: "Lighthouse (ASCII)", blurb: "In characters: a lighthouse beam sweeps the night sky as waves roll in below the cliff.", window: "dark", glass: {"blur":3,"tint":"#060a17","opacity":0.35}, scene: () => asciiLighthouseSvg },
-  { id: "corkboard", title: "Corkboard", blurb: "A scrapbook corkboard: polaroids, a C++ sketch, stamps and a ticket pinned around a torn paper sheet.", window: "light", glass: {"blur":2,"tint":"#f3ecdc","opacity":0.25}, scene: () => corkboardSvg },
-  { id: "notebook", title: "Notebook", blurb: "Lined notebook paper: margin doodles, a C++ sticky note that blinks, tallies and a to-do list.", window: "light", glass: {"blur":2,"tint":"#f6f4ee","opacity":0.25}, scene: () => notebookSvg },
   { id: "black-hole", title: "Black Hole", blurb: "A glowing accretion disk spins around a black hole while the Earth and Moon drift below.", window: "dark", glass: {"blur":3,"tint":"#06060f","opacity":0.35}, scene: () => blackHoleSvg },
   { id: "taipei-101", title: "Taipei 101 Fireworks", blurb: "New Year over Taipei: fireworks bloom around Taipei 101 above a twinkling skyline.", window: "dark", glass: {"blur":3,"tint":"#0b1030","opacity":0.35}, scene: () => taipei101Svg },
-  { id: "y2k-riverside", title: "Y2K Riverside Night", blurb: "Millennium-era pixel art: a neon skyline across the river, lamps glowing on the bank, stars twinkling.", window: "dark", glass: {"blur":3,"tint":"#140c3a","opacity":0.35}, scene: () => y2kRiversideSvg },
-  { id: "aurora", title: "Aurora", blurb: "Green and violet aurora ribbons drift over snowy peaks and a still lake; a shooting star passes.", window: "dark", glass: {"blur":3,"tint":"#071226","opacity":0.35}, scene: () => auroraSvg },
-  { id: "y2k-autumn", title: "Y2K Autumn Night", blurb: "Millennium-era pixel art: a full moon over a hillside terrace, maple leaves falling, warm light in the windows.", window: "dark", glass: {"blur":3,"tint":"#0d1636","opacity":0.35}, scene: () => y2kAutumnSvg },
 ]

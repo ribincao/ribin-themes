@@ -8,7 +8,7 @@
     {
       "name": "ribin-themes",
       "source": "./",
-      "description": "Animated backdrops for the Claude desktop app: Anthropic's 38 example scenes plus 16 of mine, four of them live GPU scenes that follow Claude's work, with a /my-themes thumbnail picker."
+      "description": "Animated backdrops for the Claude desktop app: Anthropic's 38 example scenes plus 18 of mine, eleven of them live GPU scenes that follow Claude's work, with a /my-themes thumbnail picker."
     }
   ]
 }

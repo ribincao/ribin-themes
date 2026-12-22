@@ -19,7 +19,6 @@ import type { Theme } from './themes'
 import type { Pulse, ThemeChoice } from '../types'
 import { LIVE_THEMES } from './live'
 import { LIVE_THUMBS } from './live/thumbs'
-import { MY_THEMES } from './mine'
 import { THUMBS } from './mine/thumbs'
 
 const PLUGIN = 'ribin-themes'
@@ -32,9 +31,14 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
-  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns',
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble',
   'retro-desktop': 'XP Rain', 'retro-desktop-night': 'XP Snow', 'digital-rain': 'Code Rain', 'ascii-rain-window': 'Window', 'ascii-lighthouse': 'Lighthouse', corkboard: 'Corkboard', notebook: 'Notebook', 'black-hole': 'Black Hole', 'taipei-101': 'Taipei 101', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
+// The picker's lower two rows, in the order they have always had: some are live scenes now, and each keeps its key.
+const TWELVE = [
+  'retro-desktop', 'retro-desktop-night', 'digital-rain', 'ascii-rain-window', 'ascii-lighthouse', 'corkboard',
+  'notebook', 'black-hole', 'taipei-101', 'y2k-riverside', 'aurora', 'y2k-autumn',
+]
 const SHOW_MS = 7000
 // The desktop app starts a moving picture about two and a half seconds after a shader leaves the window, so a show over
 // a theme with a shader runs that much longer, or its last bursts are cut. Where its shader was not playing, the show
@@ -1291,11 +1295,12 @@ export const register: Register = on => {
       const { Box, Text, Button, Svg } = $.ui.resolve(e)
       const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'q', 'w', 'e']
       // The live scenes first, under keys of their own: the twelve keep the keys they had.
-      const liveKeys = ['a', 's', 'd', 'f']
+      const liveKeys = ['a', 's', 'd', 'f', 'g', 'h']
+      const twelve = TWELVE.map(themeOf).filter(theme => theme !== undefined)
       const rows = [
-        LIVE_THEMES.map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
-        MY_THEMES.slice(0, 6).map((theme, i) => ({ theme, hotkey: keys[i] })),
-        MY_THEMES.slice(6, 12).map((theme, i) => ({ theme, hotkey: keys[6 + i] })),
+        LIVE_THEMES.filter(theme => !TWELVE.includes(theme.id)).map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
+        twelve.slice(0, 6).map((theme, i) => ({ theme, hotkey: keys[i] })),
+        twelve.slice(6).map((theme, i) => ({ theme, hotkey: keys[6 + i] })),
       ]
 
       return (

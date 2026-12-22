@@ -5,7 +5,7 @@
 Each scene in preview/<id>.svg is rendered with headless Chrome (after a few seconds of
 animation, so moving parts are in place), shrunk to 48 x 27, reduced to 24 colours and
 written as one <path> per colour of horizontal runs: a few thousand characters per
-thumbnail instead of the scene's 13k-115k, so a card can show all twelve at once.
+thumbnail instead of the scene's 13k-115k, so a card can show them all at once.
 
 Needs Google Chrome and Pillow. Run from the plugin folder after tools/build-mine.mjs:
     python3 tools/build-thumbs.py
