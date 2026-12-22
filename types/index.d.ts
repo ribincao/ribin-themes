@@ -16,8 +16,18 @@ export type ThemeChoice = {
   gallery?: boolean
 }
 
+/** ribin-themes: what Claude is doing, as the live scenes see it. Nothing of what is said. */
+export type Pulse = {
+  /** A turn runs. */
+  busy: boolean
+  /** Claude waits on the person: a permission, a question. */
+  asks: boolean
+  /** How many turns Claude has finished, from 0 to 15 and round again. */
+  turns: number
+}
+
 declare module 'claude-code' {
   interface PluginState {
-    'ribin-themes': { choice: Shaped<ThemeChoice> }
+    'ribin-themes': { choice: Shaped<ThemeChoice>; pulse: Shaped<Pulse> }
   }
 }

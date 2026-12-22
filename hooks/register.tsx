@@ -16,7 +16,9 @@ import type { KeptKey, KeyEngine } from './project-key'
 import type { Sound } from './sounds'
 import { THEMES, sceneFault, sceneOf } from './themes'
 import type { Theme } from './themes'
-import type { ThemeChoice } from '../types'
+import type { Pulse, ThemeChoice } from '../types'
+import { LIVE_THEMES } from './live'
+import { LIVE_THUMBS } from './live/thumbs'
 import { MY_THEMES } from './mine'
 import { THUMBS } from './mine/thumbs'
 
@@ -30,6 +32,7 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns',
   'retro-desktop': 'XP Rain', 'retro-desktop-night': 'XP Snow', 'digital-rain': 'Code Rain', 'ascii-rain-window': 'Window', 'ascii-lighthouse': 'Lighthouse', corkboard: 'Corkboard', notebook: 'Notebook', 'black-hole': 'Black Hole', 'taipei-101': 'Taipei 101', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
 const SHOW_MS = 7000
@@ -59,9 +62,28 @@ const choice = atom({ plugin: 'ribin-themes', key: 'choice' } as const, {}, {
   shape: 'choice-1',
 })
 
+// ribin-themes: what Claude is doing, for the live scenes. Only the three facts in `Pulse` are kept, never any text.
+const REST: Pulse = { busy: false, asks: false, turns: 0 }
+const TURNS = 16
+const pulse = atom({ plugin: 'ribin-themes', key: 'pulse' } as const, REST, {
+  shape: 'pulse-1',
+})
+
+/** Keeps what Claude is doing, where it changed: an unchanged write would draw the scene again for nothing. */
+async function setPulse($: EngineInterface, change: (was: Pulse) => Pulse): Promise<void> {
+  await quietly($, async () => {
+    const was = await read($, pulse)
+    const now = change(was)
+
+    if (now.busy !== was.busy || now.asks !== was.asks || now.turns !== was.turns) {
+      await update($, pulse, change)
+    }
+  })
+}
+
 /** What a set comes to on any engine, as far as this mod reads it: drawn or not. */
 type BackdropAnswer = { isDrawn: boolean }
-type BackdropChoice = { id: string; glass: Theme['glass']; colorScheme?: Theme['window']; sound?: Sound }
+type BackdropChoice = { id: string; glass: Theme['glass']; colorScheme?: Theme['window']; sound?: Sound; colors?: object }
 /**
  * The engines this mod meets, for the type checker alone: the theme noun or the older call may be absent.
  * A CALL ON A MEMBER THAT MAY BE ABSENT IS WRITTEN PLAINLY, as $.noun.method(...), under a line of "@ts-expect-error". A "!" or a
@@ -253,7 +275,7 @@ async function setBackdrop($: AnyEngine, backdrop: BackdropChoice): Promise<Back
   let failure: unknown
 
   try {
-    const shape = { ...newestShape(backdrop), sound: backdrop.sound }
+    const shape = { ...newestShape(backdrop), sound: backdrop.sound, ...(backdrop.colors !== undefined && { colors: backdrop.colors }) }
     // @ts-expect-error An engine may lack this call: see AnyEngine.
     const set = await $.theme.set(shape)
 
@@ -395,7 +417,7 @@ function themeList(): string {
 
 /** What a set of a theme's backdrop carries. `id`: the theme's own, or a show's over it. */
 function backdropOf(theme: Theme, id = theme.id): BackdropChoice {
-  return { id, glass: theme.glass, colorScheme: theme.window, sound: theme.sound }
+  return { id, glass: theme.glass, colorScheme: theme.window, sound: theme.sound, colors: theme.colors }
 }
 
 /**
@@ -1052,6 +1074,9 @@ export const register: Register = on => {
       void $.ui.toast(`ribin-themes: /${FIREWORKS_COMMAND} is not available (${String(error)})`)
     }
 
+    // No turn runs at a start, whatever a process that ended mid-turn left behind.
+    await setPulse($, was => ({ ...was, busy: false, asks: false }))
+
     // A preview left in the state has no clock in this load (the module's own variables start over): its end
     // never ran. Drop it, or this session would never follow its project again.
     if ((await read($, choice)).preview !== undefined) {
@@ -1076,6 +1101,38 @@ export const register: Register = on => {
   // a fault of its own must never cost the person their prompt.
   on('prompt.submit', async ($, e, next) => {
     await quietly($, () => followChoice($))
+
+    return next(e)
+  })
+
+  // ribin-themes: the live scenes follow the session. Each hook passes on whatever happens: a scene must never cost a turn.
+  // THE EVENTS ARE OLD ONES ON PURPOSE: a Claude Code that does not know an event refuses the whole module, so the newer
+  // `session.state`, which says all of this at once, would take every theme away on an older one.
+  on('turn.start', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      await setPulse($, was => ({ ...was, busy: true, asks: false }))
+    }
+
+    return next(e)
+  })
+  on('turn.complete', async ($, e, next) => {
+    if (e.agentId === undefined) {
+      // Counted only where the turn came to an answer: not a stop, a refusal or a failure.
+      const more = e.reason === 'answer' ? 1 : 0
+
+      await setPulse($, was => ({ busy: false, asks: false, turns: (was.turns + more) % TURNS }))
+    }
+
+    return next(e)
+  })
+  on('classic.PermissionRequest', async ($, e, next) => {
+    await setPulse($, was => ({ ...was, asks: true }))
+
+    return next(e)
+  })
+  // The call that was asked about has run, so the question is over. One that was denied ends with the turn at the latest.
+  on('classic.PostToolUse', async ($, e, next) => {
+    await setPulse($, was => ({ ...was, asks: false }))
 
     return next(e)
   })
@@ -1166,7 +1223,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
+  on('ui.render', { component: 'Backdrop' }, async ($, e, next) => {
     // Only a window has room behind the chat, and only its table has `Svg`.
     if (e.props.plugin !== PLUGIN || e.surface !== 'desktop') {
       return next(e)
@@ -1206,6 +1263,8 @@ export const register: Register = on => {
       Shader,
       theme.shader,
       <Svg isInteractive alt={`${theme.title}: ${theme.blurb}`} source={sceneOf(theme)} />,
+      // Read only for a scene that shows it, so no other theme is drawn again as Claude works.
+      LIVE_THEMES.includes(theme) ? await read($, pulse) : REST,
     )
   })
 
@@ -1231,6 +1290,13 @@ export const register: Register = on => {
     if (now.gallery === true && (e.surface === 'desktop' || e.surface === 'mobile')) {
       const { Box, Text, Button, Svg } = $.ui.resolve(e)
       const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'q', 'w', 'e']
+      // The live scenes first, under keys of their own: the twelve keep the keys they had.
+      const liveKeys = ['a', 's', 'd', 'f']
+      const rows = [
+        LIVE_THEMES.map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
+        MY_THEMES.slice(0, 6).map((theme, i) => ({ theme, hotkey: keys[i] })),
+        MY_THEMES.slice(6, 12).map((theme, i) => ({ theme, hotkey: keys[6 + i] })),
+      ]
 
       return (
         <Box flexDirection="column" borderStyle="round" paddingX={1} gap="xs">
@@ -1245,16 +1311,16 @@ export const register: Register = on => {
             </Box>
           </Box>
           {/* A fixed 6-column grid: every tile (and every filler in a short row) is the same width, so columns line up. */}
-          {[MY_THEMES.slice(0, 6), MY_THEMES.slice(6, 12)].filter(row => row.length > 0).map((row, r) => (
+          {rows.map((row, r) => (
             <Box key={`gallery-row-${r}`} flexDirection="row" justifyContent="space-between">
-              {[...row, ...Array.from({ length: 6 - row.length }, () => undefined)].map((theme, j) => {
-                if (theme === undefined) {
+              {[...row, ...Array.from({ length: 6 - row.length }, () => undefined)].map((tile, j) => {
+                if (tile === undefined) {
                   return <Box key={`tile-empty-${r}-${j}`} width="16%" />
                 }
 
-                const i = r * 6 + j
+                const { theme, hotkey } = tile
                 const isOn = now.applied === theme.id
-                const thumb = THUMBS[theme.id]
+                const thumb = LIVE_THUMBS[theme.id] ?? THUMBS[theme.id]
 
                 return (
                   <Box key={`tile-${theme.id}`} flexDirection="column" alignItems="center" gap="xs" width="16%">
@@ -1262,7 +1328,7 @@ export const register: Register = on => {
                     <Button
                       key={`tile-btn-${theme.id}`}
                       label={`${SHORT_NAMES[theme.id] ?? theme.title}${isOn ? ' ✓' : ''}`}
-                      hotkey={keys[i]}
+                      hotkey={hotkey}
                       variant={isOn ? 'primary' : 'secondary'}
                       onPress={() => pickFromGallery($, theme)}
                     />

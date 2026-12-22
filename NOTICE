@@ -10,9 +10,15 @@ Changes from the original:
   notebook; Taipei 101 fireworks, an aurora, and two
   Y2K pixel scenes (a riverside skyline and an autumn terrace)) appended to the theme list
   in hooks/themes.ts.
+- Added hooks/live/: four shader scenes (Event Horizon, Rain on Glass, Ink
+  Mountains, Sky Lanterns) with sounds and app colors, and hooks in
+  hooks/register.tsx that tell them when Claude works, waits or finishes.
 - Renamed the gallery heading.
 - Added a /my-themes command: a picker card of my themes as pixel thumbnails
   (hooks/mine/thumbs.ts, built by tools/build-thumbs.py).
 
 The ASCII scenes (tools/ascii.mjs) are original code and art, inspired by the
 character-cell style of Handsher/ascii-wallpapers (MIT). No code was copied.
+
+tools/live/make-colors.mjs is an unchanged copy of the make-colors.js that
+ships with Claude Code's plugin-authoring skill, by Anthropic.

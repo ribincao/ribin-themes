@@ -25,6 +25,7 @@ import { semicolonySvg } from './scenes/semicolony/still'
 import { starChartSvg } from './scenes/star-chart/still'
 import { FALLING_SAND_SOUND, KOI_POND_SOUND } from './sounds'
 import type { Sound } from './sounds'
+import { LIVE_THEMES } from './live'
 import { MY_THEMES } from './mine'
 
 /** The scenes a shader plays over. Each name is a folder under ./scenes, which holds the shader and its still. */
@@ -38,6 +39,10 @@ export type ShaderScene =
   | 'sea-sparkle'
   | 'semicolony'
   | 'star-chart'
+  | LiveScene
+
+/** ribin-themes: my scenes under ./live, whose shaders also follow what Claude is doing. */
+export type LiveScene = 'event-horizon' | 'rain-on-glass' | 'ink-mountains' | 'sky-lanterns'
 
 /** One theme: what the card and the list say, the glass over it, and its scene: a function that builds one SVG. The SVG's
  *  own CSS animates it, or it is a still that a shader plays over (see ./interactive). A scene says whether it is dark or
@@ -58,6 +63,8 @@ export type Theme = {
   ground?: Theme['window']
   /** The theme's sound, where it has one (see ./sounds). */
   sound?: Sound
+  /** ribin-themes: the app's own colors while the theme stands, where it brings some. */
+  colors?: object
 }
 
 /** What a scene's two entries share: both of its rows below spread one of these, so they cannot differ. */
@@ -404,6 +411,8 @@ export const THEMES: readonly Theme[] = [
     glass: { blur: 16, tint: '#101b30', opacity: 0.6 },
     ...STAR_CHART,
   },
+  // ribin-themes: my live scenes (hooks/live).
+  ...LIVE_THEMES,
   // ribin-themes: my own themes (hooks/mine, built by tools/build-mine.mjs).
   ...MY_THEMES,
 ]

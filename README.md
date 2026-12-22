@@ -1,6 +1,28 @@
 # ribin-themes
 
-Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 12 of my own and a `/my-themes` picker for them.
+Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 16 of my own and a `/my-themes` picker for them.
+
+## Live scenes
+
+Four of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing.
+
+| | |
+|---|---|
+| **Event Horizon**<br>![Event Horizon](docs/gifs/event-horizon.gif) | **Rain on Glass**<br>![Rain on Glass](docs/gifs/rain-on-glass.gif) |
+| **Ink Mountains**<br>![Ink Mountains](docs/gifs/ink-mountains.gif) | **Sky Lanterns**<br>![Sky Lanterns](docs/gifs/sky-lanterns.gif) |
+
+| Scene | Your pointer | Claude works | A turn finishes | Claude waits on you |
+|---|---|---|---|---|
+| **Event Horizon**: a black hole, its light bent along real Schwarzschild paths | Looks around the hole; a press drops hot gas in | Gas feeds the disk | The jets fire | The bright rim breathes |
+| **Rain on Glass**: Taipei through a wet window | Wipes the mist; a press splashes a drop | It rains harder | Taipei 101 takes its next color | The tower's lights breathe |
+| **Ink Mountains**: a scroll painted in a real fluid, for light windows | The wet ink runs, then settles; a press lets ink fall | Wind goes through the mist | A plum blossom opens, up to fifteen | The seal glows |
+| **Sky Lanterns**: festival night on the river at Pingxi | A press lets a lantern go | More lanterns rise | Three go up together | The flames breathe |
+
+Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. Play them in a browser: clone the repo and open `docs/live/index.html`, one file that loads nothing and works offline.
+
+Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture traced from the scene shows instead.
+
+## The other twelve
 
 | | |
 |---|---|
@@ -11,7 +33,7 @@ Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthr
 | **Taipei 101 Fireworks**<br>![Taipei 101 Fireworks](docs/gifs/taipei-101.gif) | **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) |
 | **Aurora**<br>![Aurora](docs/gifs/aurora.gif) | **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) |
 
-My themes: retro desktop with rain, retro desktop with snow at night, digital rain, a rainy window and a lighthouse drawn in ASCII characters, a corkboard and a notebook, a black hole, Taipei 101 fireworks, an aurora over snowy peaks, and two Y2K pixel-art nights (a riverside skyline and an autumn terrace). The cat in some of them is my cat, C++.
+The twelve: retro desktop with rain, retro desktop with snow at night, digital rain, a rainy window and a lighthouse drawn in ASCII characters, a corkboard and a notebook, a black hole, Taipei 101 fireworks, an aurora over snowy peaks, and two Y2K pixel-art nights (a riverside skyline and an autumn terrace). The cat in some of them is my cat, C++.
 
 ## Install
 
@@ -24,7 +46,7 @@ In Claude Code:
 
 Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is installed, turn it off first: both register `/custom-theme`.
 
-- `/my-themes` opens a card with thumbnails of my 12 themes. Click one, or press its key (`1`–`9`, `q`, `w`, `e`); `0` turns the theme off.
+- `/my-themes` opens a card with thumbnails of my 16 themes. Click one, or press its key (`a`, `s`, `d`, `f` for the live scenes; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
 - `/custom-theme` shows every theme, Anthropic's and mine.
 - Themes draw in the desktop and mobile apps, not in the terminal.
 
@@ -42,7 +64,29 @@ claude plugin validate .
 - `tools/ascii.mjs`, `tools/paper.mjs`, `tools/scenes2.mjs`, `tools/scenes3.mjs`: the other scenes.
 - `tools/pixelize.py`: turns a pixel-art PNG into SVG colour blocks (`tools/pixel/`); the Y2K scenes are built from those.
 - `preview/<id>.svg`: each scene on its own; open one in a browser to see it move.
-- `tools/record-gifs.mjs`: records `docs/gifs/<id>.gif`, each scene behind a mock chat window (needs Chrome, ffmpeg and `playwright-core`; see the top of the file).
+- `tools/record-gifs.mjs`: records `docs/gifs/<id>.gif` for the twelve, each scene behind a mock chat window (needs Chrome, ffmpeg and `playwright-core`; see the top of the file).
+
+The live scenes are written by hand, in `hooks/live/<id>/scene.ts`, against Claude Code's shader language. Everything beside them is built (needs Google Chrome; the GIFs need ffmpeg):
+
+```bash
+npm i --prefix /tmp/rec playwright-core acorn && ln -s /tmp/rec/node_modules node_modules
+node tools/live/build.mjs [id ...]     # stills, thumbnails, app colors, preview/<id>.svg
+node tools/live/record.mjs [id ...]    # docs/gifs/<id>.gif (a few minutes)
+node tools/live/page.mjs               # docs/live/index.html
+claude plugin validate .               # what each shader costs, and whether the app takes it
+claude plugin test .
+```
+
+- `tools/live/stage.mjs`: each scene's palette and what is staged for its still and its GIF.
+- `tools/live/compile.mjs`, `tools/live/player.js`: compile a scene to WebGL2 and play it in a browser. They cover the part of the language these four use; `validate` is the judge of what the app accepts.
+- `hooks/live/sounds.ts`: the sounds, as numbers.
+
+What to know before changing one:
+
+- Run `validate` after every edit: a scene can look right in a browser and still be refused for its cost. Scattered reads of a large texture cost the most, so lookups stay at 512 x 128 or smaller.
+- The app freezes a scene that flashes a spot more than three times a second. Large dark shapes swept to and fro under the pointer are the usual cause; Ink Mountains thins its ink where it moves for this reason.
+- A Claude Code that does not know an event refuses the whole module, so the scenes follow the session through long-standing events (`turn.start`, `turn.complete`, `classic.PermissionRequest`, `classic.PostToolUse`), not the newer `session.state`.
+- No animals or people drawn in shader code: they look bad.
 
 Every scene must stay under 131,072 characters (the app's limit for one SVG), and every SVG `id` needs a hyphen.
 
@@ -105,6 +149,8 @@ If you copy from this mod: an older Claude Code refuses a whole theme that names
 A version of Claude Desktop that draws a mod's backdrop behind the chat. Where no window has said that it draws one, every command still answers, and applying or previewing a theme, or typing `/fireworks`, adds that this window may not draw themes yet. A theme applied to the project is saved all the same.
 
 ## What it does not do
+
+(In this fork: to move the live scenes, the mod also notes when a turn starts and ends, when Claude asks permission and when a tool has run. It keeps three facts in the session's state: whether Claude works, whether it waits on you, and a count of finished turns. It keeps no text.)
 
 It looks at what Claude says for one word, "merged", and keeps none of it. At the start of each turn it checks the chosen theme and reads no text of your prompt. To tell which project a session in a git worktree belongs to, it asks Claude Code for the session's folder and repository, and looks from the project folder upward for an entry named `.git`; it opens no file. It writes a line to Claude Code's debug log saying how it found the project, and another whenever that changes, with no path in them; that log is kept when Claude Code runs with debugging on. If setting a theme with its sound fails, the theme is set without it. Unless the failure is an older Claude Code that does not know sound, the theme's name and the error's own words go to that log too. If a background step fails, it adds a dim line with the error's own words to the transcript; that line is not sent to Claude. It sends nothing anywhere.
 

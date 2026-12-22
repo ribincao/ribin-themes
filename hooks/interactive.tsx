@@ -1,6 +1,7 @@
 import type { ElementConstructor, RenderElement, ShaderProps } from 'claude-code'
 
 import type { ShaderScene } from './themes'
+import type { Pulse } from '../types'
 
 /**
  * Lays a theme's shader over its still Svg. A theme with no shader gets the Svg back unchanged.
@@ -14,6 +15,7 @@ export function overShader(
   Shader: ElementConstructor<ShaderProps> | undefined,
   shader: ShaderScene | undefined,
   still: RenderElement,
+  pulse: Pulse,
 ): RenderElement {
   // A Claude Code from before shaders gives no Shader: the Svg is the whole scene.
   if (Shader === undefined || shader === undefined) {
@@ -39,6 +41,20 @@ export function overShader(
       return <Shader module="./scenes/semicolony/scene.ts">{still}</Shader>
     case 'star-chart':
       return <Shader module="./scenes/star-chart/scene.ts">{still}</Shader>
+  }
+
+  // ribin-themes: my live scenes, each fed what Claude is doing.
+  const values = { busy: pulse.busy ? 1 : 0, asks: pulse.asks ? 1 : 0, turns: pulse.turns }
+
+  switch (shader) {
+    case 'event-horizon':
+      return <Shader module="./live/event-horizon/scene.ts" values={values}>{still}</Shader>
+    case 'rain-on-glass':
+      return <Shader module="./live/rain-on-glass/scene.ts" values={values}>{still}</Shader>
+    case 'ink-mountains':
+      return <Shader module="./live/ink-mountains/scene.ts" values={values}>{still}</Shader>
+    case 'sky-lanterns':
+      return <Shader module="./live/sky-lanterns/scene.ts" values={values}>{still}</Shader>
   }
 
   // Reached only by a name with no case above, which the type checker refuses on this line.
