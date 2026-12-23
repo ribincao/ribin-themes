@@ -216,3 +216,22 @@ export const Y2K_AUTUMN_SOUND: Sound = {
     error: { reverb: 0.2, layers: [{ wave: 'square', notes: ['D4', 'G#3'], step: 0.12, attack: 0.003, release: 0.2, gain: 0.11, filter: { type: 'lowpass', hz: 1000 } }] },
   },
 }
+
+/** Late afternoon in the yard: warm air, the station's hum a long way off, a ship going over; a platform chime when one docks. */
+export const STATION_07_SOUND: Sound = {
+  ambience: {
+    reverb: 0.4,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.13, filter: { type: 'bandpass', hz: 520, to: 860 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'sine', notes: ['D2', 'A2'], drone: true, gain: 0.12, tremolo: { hz: 0.125, depth: 0.4 } },
+      { wave: 'sine', notes: ['A3', 'D4'], scatter: 0.02, glide: -3, attack: 0.9, release: 1.2, gain: 0.05 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.1, layers: [{ wave: 'white', attack: 0.015, release: 0.13, gain: 0.26, filter: { type: 'bandpass', hz: 1500, to: 2900 } }] },
+    send: { reverb: 0.2, layers: [{ wave: 'pink', attack: 0.04, release: 0.26, gain: 0.3, filter: { type: 'bandpass', hz: 700, to: 1500 } }] },
+    done: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['D4', 'F#4', 'A4', 'D5'], step: 0.17, attack: 0.008, release: 0.7, gain: 0.2 }] },
+    ask: { reverb: 0.35, layers: [{ wave: 'sine', notes: ['A4', 0, 'F#4'], step: 0.14, attack: 0.008, release: 0.35, gain: 0.28 }] },
+    error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['D3', 'G#2'], step: 0.14, attack: 0.006, release: 0.35, gain: 0.34 }] },
+  },
+}

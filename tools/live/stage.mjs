@@ -10,7 +10,7 @@ import { PLATES } from './plates.mjs'
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 /** A scene that `hasPlate` is painted over a drawing of its own (see plates.mjs), which is then its still.
- *  Each step is [seconds, what, ...]: set a value, or move, press, lift, leave (x and y from 0 to 1, y up). */
+ *  Each step is [seconds, what, ...]: set a value, or move, press (a tap), hold (until lift), lift, leave (x and y from 0 to 1, y up). */
 export const SCENES = [
   {
     id: 'event-horizon', title: 'Event Horizon', window: 'dark', glass: { blur: 3, tint: '#08070d', opacity: 0.42 },
@@ -53,6 +53,13 @@ export const SCENES = [
     film: { lead: 4, ev: [[1, 'set', 'busy', 1], [4.1, 'move', 0.6, 0.8], [4.3, 'glide', 0.88, 0.6, 1.2], [5.7, 'press', 0.88, 0.45], [6.6, 'press', 0.13, 0.4], [7.6, 'set', 'turns', 1]] },
     roles: { accent: '#d59bff', danger: '#ff6b80', success: '#6cc7a4', warning: '#e5b653', pro: '#8fa2ff' },
     gray: { 'surface-0': '#09090f', 'surface-1': '#0f0f18', 'surface-2': '#161621', 'surface-3': '#1d1d2b', 'text-primary': '#f3f1fa', 'text-secondary': '#cdcadb', 'text-muted': '#a19eb3' },
+  },
+  {
+    id: 'station-07', title: 'Station 07', window: 'light', hasPlate: true, glass: { blur: 2, tint: '#f1e4d0', opacity: 0.46 },
+    still: { until: 9, ev: [[0, 'set', 'turns', 2]] },
+    film: { lead: 0.4, ev: [[2.5, 'move', 0.1, 0.3], [2.6, 'glide', 0.2, 0.6, 0.6], [3.2, 'move', 0.48, 0.86], [3.25, 'hold', 0.48, 0.86], [3.3, 'glide', 0.64, 0.62, 0.5], [3.85, 'glide', 0.84, 0.88, 0.6], [4.5, 'lift'], [4.6, 'leave'], [4.5, 'set', 'busy', 1], [4.6, 'set', 'turns', 2]] },
+    roles: { accent: '#a5482a', danger: '#a82f28', success: '#55703c', warning: '#8c610f', pro: '#4f627f' },
+    gray: { 'surface-0': '#e9dbc5', 'surface-1': '#f1e4d0', 'surface-2': '#f8eedd', 'surface-3': '#f8eedd', 'text-primary': '#2a1f18', 'text-secondary': '#514237', 'text-muted': '#69594a' },
   },
   {
     id: 'corkboard', title: 'Corkboard', window: 'light', hasPlate: true, glass: { blur: 2, tint: '#f3ecdc', opacity: 0.3 },
@@ -119,7 +126,7 @@ export async function openPlayer() {
             while (todo.length && todo[0][0] <= P.time + 1e-4) {
               const [, k, ...a] = todo.shift(); window.held = a.at(-2)
               if (k === 'set') P.values[a[0]] = a[1]
-              else if (k === 'glide') { const m = P.pointers.find(p => !p.down); window.glide = { x: m.x, y: m.y, to: a, at: P.time } } else { P[k](...a); if (k === 'press') window.up = P.time + 0.12 }
+              else if (k === 'glide') { const m = P.pointers.find(p => !p.down); window.glide = { x: m.x, y: m.y, to: a, at: P.time } } else if (k === 'hold') P.press(...a); else { P[k](...a); if (k === 'press') window.up = P.time + 0.12 }
             }
             const g = window.glide; if (g) { const t = Math.min(1, (P.time - g.at) / g.to[2]), e = t * t * (3 - 2 * t); P.move(g.x + (g.to[0] - g.x) * e, g.y + (g.to[1] - g.y) * e); if (t >= 1) window.glide = null }
             if (window.up && P.time > window.up) { P.lift(); window.up = 0 }

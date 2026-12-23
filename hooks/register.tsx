@@ -31,7 +31,7 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
-  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble',
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07',
   'retro-desktop': 'XP Rain', 'retro-desktop-night': 'XP Snow', 'digital-rain': 'Code Rain', 'ascii-rain-window': 'Window', 'ascii-lighthouse': 'Lighthouse', corkboard: 'Corkboard', notebook: 'Notebook', 'black-hole': 'Black Hole', 'taipei-101': 'Taipei 101', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
 // The picker's lower two rows, in the order they have always had: some are live scenes now, and each keeps its key.
@@ -1290,17 +1290,17 @@ export const register: Register = on => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const now = await read($, choice)
 
-    // ribin-themes: the /my-themes picker, rows of up to six equal tiles: a thumbnail and a short button each.
+    // ribin-themes: the /my-themes picker, rows of up to seven equal tiles: a thumbnail and a short button each.
     if (now.gallery === true && (e.surface === 'desktop' || e.surface === 'mobile')) {
       const { Box, Text, Button, Svg } = $.ui.resolve(e)
       const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'q', 'w', 'e']
       // The live scenes first, under keys of their own: the twelve keep the keys they had.
-      const liveKeys = ['a', 's', 'd', 'f', 'g', 'h']
+      const liveKeys = ['a', 's', 'd', 'f', 'g', 'h', 'j']
       const twelve = TWELVE.map(themeOf).filter(theme => theme !== undefined)
       const rows = [
         LIVE_THEMES.filter(theme => !TWELVE.includes(theme.id)).map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
-        twelve.slice(0, 6).map((theme, i) => ({ theme, hotkey: keys[i] })),
-        twelve.slice(6).map((theme, i) => ({ theme, hotkey: keys[6 + i] })),
+        twelve.slice(0, 7).map((theme, i) => ({ theme, hotkey: keys[i] })),
+        twelve.slice(7).map((theme, i) => ({ theme, hotkey: keys[7 + i] })),
       ]
 
       return (
@@ -1315,12 +1315,12 @@ export const register: Register = on => {
               <Button key="gallery-close" label="Close" role="dismiss" onPress={() => closeGallery($)} />
             </Box>
           </Box>
-          {/* A fixed 6-column grid: every tile (and every filler in a short row) is the same width, so columns line up. */}
+          {/* A fixed 7-column grid: every tile (and every filler in a short row) is the same width, so columns line up. */}
           {rows.map((row, r) => (
             <Box key={`gallery-row-${r}`} flexDirection="row" justifyContent="space-between">
-              {[...row, ...Array.from({ length: 6 - row.length }, () => undefined)].map((tile, j) => {
+              {[...row, ...Array.from({ length: 7 - row.length }, () => undefined)].map((tile, j) => {
                 if (tile === undefined) {
-                  return <Box key={`tile-empty-${r}-${j}`} width="16%" />
+                  return <Box key={`tile-empty-${r}-${j}`} width="14%" />
                 }
 
                 const { theme, hotkey } = tile
@@ -1328,8 +1328,8 @@ export const register: Register = on => {
                 const thumb = LIVE_THUMBS[theme.id] ?? THUMBS[theme.id]
 
                 return (
-                  <Box key={`tile-${theme.id}`} flexDirection="column" alignItems="center" gap="xs" width="16%">
-                    {thumb === undefined ? <Box /> : <Svg source={thumb} alt={theme.title} width={104} height={58} />}
+                  <Box key={`tile-${theme.id}`} flexDirection="column" alignItems="center" gap="xs" width="14%">
+                    {thumb === undefined ? <Box /> : <Svg source={thumb} alt={theme.title} width={92} height={52} />}
                     <Button
                       key={`tile-btn-${theme.id}`}
                       label={`${SHORT_NAMES[theme.id] ?? theme.title}${isOn ? ' ✓' : ''}`}

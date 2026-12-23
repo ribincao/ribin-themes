@@ -8,8 +8,8 @@ Changes from the original:
   with snow at night, digital rain, black hole, two ASCII scenes: a rainy
   window with my cat and a lighthouse, and Taipei 101 fireworks) appended to
   the theme list in hooks/themes.ts.
-- Added hooks/live/: eleven shader scenes (Event Horizon, Rain on Glass, Ink
-  Mountains, Sky Lanterns, Zen Garden, Soap Bubble, Corkboard, Notebook, Y2K
+- Added hooks/live/: twelve shader scenes (Event Horizon, Rain on Glass, Ink
+  Mountains, Sky Lanterns, Zen Garden, Soap Bubble, Station 07, Corkboard, Notebook, Y2K
   Riverside Night, Aurora, Y2K Autumn Night) with sounds and app colors, and
   hooks in hooks/register.tsx that tell them when Claude works, waits or
   finishes.

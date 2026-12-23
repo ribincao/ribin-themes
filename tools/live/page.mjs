@@ -12,6 +12,7 @@ const HINTS = {
   'sky-lanterns': 'Press anywhere to let a lantern go.',
   'zen-garden': 'Rake the sand with the pointer. Press to set a ring in it.',
   'soap-bubble': 'Stir the film with the pointer. Press to blow a bubble.',
+  'station-07': 'The pointer is a lamp. Press and drag to scrape the wet paint.',
   corkboard: 'Pass the pointer over the cards. Press to knock on the board.',
   notebook: 'Move to draw in pencil. Press and drag for ink.',
   'y2k-riverside': 'Press the sky for fireworks. Run the pointer over the water.',

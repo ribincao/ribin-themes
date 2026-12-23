@@ -1,5 +1,6 @@
-// The drawings some live scenes are painted over: my older themes' art, held still. A shader reads its still picture
+// The drawings some live scenes are painted over: a painting for Station 07, my older themes' art held still for the rest. A shader reads its still picture
 // (`scene.sample`), so the picture is both what shows without a shader and the paper, cards and pixels the shader moves.
+import { readFileSync } from 'node:fs'
 import { corkboard, notebook } from '../paper.mjs'
 import { y2kAutumn, y2kRiverside } from '../scenes3.mjs'
 
@@ -10,6 +11,8 @@ const atRest = (svg, moving) => {
   return out.replace(/ class="[^"]*"/g, '')
 }
 export const PLATES = {
+  // Traced from a painting made for it, by trace.mjs.
+  'station-07': () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${readFileSync(new URL('./art/station-07.frag', import.meta.url), 'utf8').trim()}</svg>`,
   corkboard: () => atRest(corkboard(), [/<g class="ck-glint">.*?<\/g>/]),
   // The blink's closed eyes would lie over the open ones.
   // "turns" heads the count the shader keeps under it.

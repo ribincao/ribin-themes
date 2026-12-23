@@ -1,10 +1,10 @@
 # ribin-themes
 
-Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 18 of my own and a `/my-themes` picker for them.
+Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 19 of my own and a `/my-themes` picker for them.
 
 ## Live scenes
 
-Eleven of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing.
+Twelve of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing.
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@ Eleven of mine are programs for the GPU. They answer the pointer, and they follo
 | **Zen Garden**<br>![Zen Garden](docs/gifs/zen-garden.gif) | **Soap Bubble**<br>![Soap Bubble](docs/gifs/soap-bubble.gif) |
 | **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) | **Notebook**<br>![Notebook](docs/gifs/notebook.gif) |
 | **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) | **Aurora**<br>![Aurora](docs/gifs/aurora.gif) |
-| **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) | |
+| **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) | **Station 07**<br>![Station 07](docs/gifs/station-07.gif) |
 
 | Scene | Your pointer | Claude works | A turn finishes | Claude waits on you |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ Eleven of mine are programs for the GPU. They answer the pointer, and they follo
 | **Sky Lanterns**: festival night on the river at Pingxi | A press lets a lantern go | More lanterns rise | Three go up together | The flames breathe |
 | **Zen Garden**: a dry garden in low sun, for light windows | Rakes the sand; a press sets rings in it | A rake smooths the garden again | A maple leaf falls | The candle breathes |
 | **Soap Bubble**: thin film, with real interference colors | Stirs the film; a press blows a bubble | The film runs faster | Three bubbles go up in a string | Its light breathes |
+| **Station 07**: a wet oil painting of a courtyard under a spaceport, for light windows | A lamp across the thick paint; drag for a palette knife that scrapes it to the drawing | Evening falls, the station lights up, more ships fly | A ship docks | The mast lamps breathe |
 | **Corkboard**: paper on pins, for light windows | Fans the cards; a press knocks the board | A draft lifts the cards | One more bulb lights, up to fifteen | Today's note glows |
 | **Notebook**: a page by a window, for light windows | Draws in pencil; press and drag for ink | The pencil writes in the margin | A stroke joins the count (正 is five) and the paper plane flies | The pink note lifts and glows |
 | **Y2K Riverside Night**: a pixel city that runs, for dark windows | A sparkler above, ripples below; a press in the sky fires a rocket | Cars fill the road | Three rockets | The lamps on the bank breathe |
@@ -31,7 +32,7 @@ Eleven of mine are programs for the GPU. They answer the pointer, and they follo
 
 Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. Play them in a browser: clone the repo and open `docs/live/index.html`, one file that loads nothing and works offline.
 
-Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
+Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for Station 07, the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
 
 ## The other seven
 
@@ -55,7 +56,7 @@ In Claude Code:
 
 Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is installed, turn it off first: both register `/custom-theme`.
 
-- `/my-themes` opens a card with thumbnails of my 18 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h` for the first row; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
+- `/my-themes` opens a card with thumbnails of my 19 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h`, `j` for the first row; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
 - `/custom-theme` shows every theme, Anthropic's and mine. Anthropic's own Aurora is `aurora-ridge` here, so that `aurora` is mine.
 - Themes draw in the desktop and mobile apps, not in the terminal.
 
@@ -86,7 +87,8 @@ claude plugin validate .               # what each shader costs, and whether the
 claude plugin test .
 ```
 
-- `tools/live/plates.mjs`: the drawings four scenes are painted over. The shader reads its cards, notes and pixels from there, so where things stand in the drawing and in `scene.ts` must agree.
+- `tools/live/plates.mjs`: the drawings five scenes are painted over. The shader reads its cards, notes and pixels from there, so where things stand in the drawing and in `scene.ts` must agree.
+- `tools/live/trace.mjs`: turns a painting into flat SVG shapes within the app's character limit; Station 07's (`tools/live/art/`) was made with an image model and traced with it.
 - `tools/live/stage.mjs`: each scene's palette and what is staged for its still and its GIF.
 - `tools/live/compile.mjs`, `tools/live/player.js`: compile a scene to WebGL2 and play it in a browser. They cover the part of the language these scenes use; `validate` is the judge of what the app accepts.
 - `hooks/live/sounds.ts`: the sounds, as numbers.

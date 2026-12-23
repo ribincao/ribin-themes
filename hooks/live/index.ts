@@ -9,6 +9,7 @@ import { still as rainOnGlassStill } from './rain-on-glass/still'
 import { still as skyLanternsStill } from './sky-lanterns/still'
 import { still as zenGardenStill } from './zen-garden/still'
 import { still as soapBubbleStill } from './soap-bubble/still'
+import { still as station07Still } from './station-07/still'
 import { still as corkboardStill } from './corkboard/still'
 import { still as notebookStill } from './notebook/still'
 import { still as y2kRiversideStill } from './y2k-riverside/still'
@@ -23,6 +24,7 @@ import {
   RAIN_ON_GLASS_SOUND,
   SKY_LANTERNS_SOUND,
   SOAP_BUBBLE_SOUND,
+  STATION_07_SOUND,
   Y2K_AUTUMN_SOUND,
   Y2K_RIVERSIDE_SOUND,
   ZEN_GARDEN_SOUND,
@@ -100,6 +102,18 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'dark',
     sound: SOAP_BUBBLE_SOUND,
     colors: LIVE_COLORS['soap-bubble'],
+  },
+  {
+    id: 'station-07',
+    title: 'Station 07',
+    blurb: 'An oil painting still wet: a courtyard under a spaceport. The pointer is a lamp; drag for a palette knife.',
+    window: 'light',
+    glass: { blur: 2, tint: '#f1e4d0', opacity: 0.46 },
+    scene: station07Still,
+    shader: 'station-07',
+    ground: 'light',
+    sound: STATION_07_SOUND,
+    colors: LIVE_COLORS['station-07'],
   },
   {
     id: 'corkboard',

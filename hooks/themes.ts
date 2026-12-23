@@ -49,6 +49,7 @@ export type LiveScene =
   | 'sky-lanterns'
   | 'zen-garden'
   | 'soap-bubble'
+  | 'station-07'
   | 'corkboard'
   | 'notebook'
   | 'y2k-riverside'
