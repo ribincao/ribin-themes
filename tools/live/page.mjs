@@ -15,6 +15,7 @@ const HINTS = {
   'station-07': 'The pointer is a lamp. Press and drag to scrape the wet paint.',
   'liquid-chrome': 'The pointer is a magnet. Press to burst the metal.',
   'stained-glass': 'The pointer is the sun behind the wall. Press to light the panes.',
+  prism: 'The pointer holds the lamp. Press near a piece of glass to spin it.',
   'silk-embroidery': 'The pointer is the light, and the silk turns with it. Press the cloth.',
   'living-atlas': 'Hold the pointer still and the ground rises, even out at sea. Press for rain.',
   'night-train': 'Hold the pointer to the glass to see out. Press for the whistle.',
@@ -27,7 +28,7 @@ const HINTS = {
   'y2k-autumn': 'The pointer is a lantern, and a wind. Press to throw leaves up.',
 }
 // The newest first: they make the best opening.
-const FIRST = ['silk-embroidery', 'living-atlas', 'night-train', 'paper-lantern', 'brass-orrery', 'stained-glass', 'station-07', 'liquid-chrome']
+const FIRST = ['prism', 'silk-embroidery', 'living-atlas', 'night-train', 'paper-lantern', 'brass-orrery', 'stained-glass', 'station-07', 'liquid-chrome']
 const thumbs = JSON.parse(/= (\{[\s\S]*\})/.exec(readFileSync(`${root}/hooks/live/thumbs.ts`, 'utf8'))[1])
 const order = [...FIRST.map(id => SCENES.find(s => s.id === id)), ...SCENES.filter(s => !FIRST.includes(s.id))]
 const scenes = order.map(s => ({ id: s.id, title: s.title, hint: HINTS[s.id], vars: varsOf(s), dark: s.window === 'dark', hasPlate: s.hasPlate, still: 'data:image/svg+xml;base64,' + Buffer.from(plateOf(s) ?? readFileSync(`${root}/preview/${s.id}.svg`)).toString('base64'), program: programOf(s.id) }))

@@ -30,7 +30,7 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
-  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome', 'stained-glass': 'Glass', 'brass-orrery': 'Orrery', 'paper-lantern': 'Paper', 'night-train': 'Train', 'living-atlas': 'Atlas', 'silk-embroidery': 'Silk',
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome', 'stained-glass': 'Glass', 'brass-orrery': 'Orrery', 'paper-lantern': 'Paper', 'night-train': 'Train', 'living-atlas': 'Atlas', 'silk-embroidery': 'Silk', prism: 'Prism',
   corkboard: 'Corkboard', notebook: 'Notebook', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
 const PICKER_COLUMNS = 7

@@ -23,6 +23,7 @@ import { still as paperLanternStill } from './paper-lantern/still'
 import { still as nightTrainStill } from './night-train/still'
 import { still as livingAtlasStill } from './living-atlas/still'
 import { still as silkEmbroideryStill } from './silk-embroidery/still'
+import { still as prismStill } from './prism/still'
 import {
   AURORA_SOUND,
   BRASS_ORRERY_SOUND,
@@ -34,6 +35,7 @@ import {
   NIGHT_TRAIN_SOUND,
   NOTEBOOK_SOUND,
   PAPER_LANTERN_SOUND,
+  PRISM_SOUND,
   RAIN_ON_GLASS_SOUND,
   SILK_EMBROIDERY_SOUND,
   SKY_LANTERNS_SOUND,
@@ -273,5 +275,17 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'light',
     sound: SILK_EMBROIDERY_SOUND,
     colors: LIVE_COLORS['silk-embroidery'],
+  },
+  {
+    id: 'prism',
+    title: 'Prism',
+    blurb: 'White light traced ray by ray through five pieces of glass. The pointer holds the lamp; press to spin the glass.',
+    window: 'light',
+    glass: { blur: 2, tint: '#eff2f6', opacity: 0.44 },
+    scene: prismStill,
+    shader: 'prism',
+    ground: 'light',
+    sound: PRISM_SOUND,
+    colors: LIVE_COLORS['prism'],
   },
 ]

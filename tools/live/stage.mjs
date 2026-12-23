@@ -126,6 +126,12 @@ export const SCENES = [
     roles: { accent: '#1f5f96', danger: '#ad2a2c', success: '#2c7358', warning: '#8d640c', pro: '#7a4a80' },
     gray: { 'surface-0': '#ece3d2', 'surface-1': '#f4ecdd', 'surface-2': '#faf4e9', 'surface-3': '#faf4e9', 'text-primary': '#241f1a', 'text-secondary': '#4c4339', 'text-muted': '#665b4d' },
   },
+  {
+    id: 'prism', title: 'Prism', window: 'light', glass: { blur: 2, tint: '#eff2f6', opacity: 0.44 },
+    still: { until: 5, ev: [[0, 'set', 'turns', 11], [0, 'set', 'busy', 1]] },
+    roles: { accent: '#3a52b4', danger: '#b02a3c', success: '#22735a', warning: '#8a620c', pro: '#7a42a0' },
+    gray: { 'surface-0': '#e3e7ed', 'surface-1': '#edf0f5', 'surface-2': '#f7f9fb', 'surface-3': '#f7f9fb', 'text-primary': '#1b1e25', 'text-secondary': '#40454f', 'text-muted': '#585e69' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
 /** The drawing under a scene, with the size an <img> needs to draw it sharp. */

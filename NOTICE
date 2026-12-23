@@ -4,11 +4,11 @@ Apache License 2.0 (see LICENSE).
 
 Changes from the original:
 - Renamed the plugin to ribin-themes.
-- Added hooks/live/: nineteen shader scenes (Event Horizon, Rain on Glass, Ink
+- Added hooks/live/: twenty shader scenes (Event Horizon, Rain on Glass, Ink
   Mountains, Sky Lanterns, Zen Garden, Soap Bubble, Station 07, Liquid Chrome, Corkboard, Notebook, Y2K
   Riverside Night, Aurora, Y2K Autumn Night, Stained Glass, Brass
   Orrery, Paper Lantern, Night Train, Living
-  Atlas, Silk Embroidery) with sounds and app colors, and
+  Atlas, Silk Embroidery, Prism) with sounds and app colors, and
   hooks in hooks/register.tsx that tell them when Claude works, waits or
   finishes.
 - Renamed the original's "aurora" theme to "aurora-ridge": two themes of one id

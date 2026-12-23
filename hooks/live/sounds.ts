@@ -369,3 +369,22 @@ export const SILK_EMBROIDERY_SOUND: Sound = {
     error: { reverb: 0.2, layers: [{ wave: 'triangle', notes: ['D3'], glide: -4, attack: 0.003, release: 0.4, gain: 0.36, filter: { type: 'lowpass', hz: 800 } }] },
   },
 }
+
+/** A quiet laboratory: clean air, and tones as if a wet finger went round the rim of a glass. */
+export const PRISM_SOUND: Sound = {
+  ambience: {
+    reverb: 0.5,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.07, filter: { type: 'bandpass', hz: 900, to: 1500 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'sine', notes: ['A3', 'E4'], drone: true, gain: 0.05, tremolo: { hz: 0.125, depth: 0.6 } },
+      { wave: 'sine', notes: ['A4', 'B4', 'C#5', 'E5', 'F#5', 'A5'], scatter: 0.07, attack: 0.25, release: 1.2, gain: 0.05 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.4, layers: [{ wave: 'sine', notes: ['E5', 'F#5', 'A5', 'B5', 'C#6'], attack: 0.002, release: 0.4, gain: 0.2 }, { wave: 'sine', notes: ['B6', 'C#7', 'E7', 'F#7', 'G#7'], attack: 0.002, release: 0.08, gain: 0.05 }] },
+    send: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['A4', 'E5'], step: 0.07, glide: 2, attack: 0.01, release: 0.25, gain: 0.2 }] },
+    done: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['A4', 'C#5', 'E5', 'A5'], step: 0.09, attack: 0.01, release: 0.8, gain: 0.14 }] },
+    ask: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['E4', 0, 'B4'], step: 0.13, attack: 0.012, release: 0.25, gain: 0.3 }] },
+    error: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['A3'], glide: -6, attack: 0.006, release: 0.5, gain: 0.34 }] },
+  },
+}
