@@ -292,3 +292,23 @@ export const BRASS_ORRERY_SOUND: Sound = {
     error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: [210], glide: -8, attack: 0.003, release: 0.4, gain: 0.4 }] },
   },
 }
+
+/** A courtyard on a festival night: air through paper, a wind bell now and then, and a string plucked far off. */
+export const PAPER_LANTERN_SOUND: Sound = {
+  ambience: {
+    reverb: 0.4,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.18, filter: { type: 'bandpass', hz: 480, to: 820 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'white', scatter: 0.1, attack: 0.03, release: 0.14, gain: 0.035, filter: { type: 'bandpass', hz: 2600, to: 3500 } },
+      { wave: 'sine', notes: ['A5', 'C6', 'D6', 'E6'], scatter: 0.035, attack: 0.003, release: 1.1, gain: 0.04 },
+      { wave: 'triangle', notes: ['A3', 'C4', 'D4', 'E4', 'G4'], scatter: 0.05, glide: -0.3, attack: 0.004, release: 1, gain: 0.08, filter: { type: 'lowpass', hz: 1400 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.25, layers: [{ wave: 'white', attack: 0.012, release: 0.15, gain: 0.2, filter: { type: 'bandpass', hz: 1800, to: 3600 } }, { wave: 'triangle', notes: ['A4', 'C5', 'D5', 'E5', 'G5'], attack: 0.003, release: 0.35, gain: 0.13, filter: { type: 'lowpass', hz: 2000 } }] },
+    send: { reverb: 0.2, layers: [{ wave: 'white', attack: 0.03, release: 0.2, gain: 0.2, filter: { type: 'bandpass', hz: 1500, to: 3100 } }] },
+    done: { reverb: 0.5, layers: [{ wave: 'triangle', notes: ['A3', 'E4', 'A4'], step: 0.15, attack: 0.004, release: 0.9, gain: 0.18, filter: { type: 'lowpass', hz: 1900 } }] },
+    ask: { reverb: 0.25, layers: [{ wave: 'triangle', notes: ['D4', 'D4'], step: 0.15, attack: 0.003, release: 0.2, gain: 0.34, filter: { type: 'lowpass', hz: 1500 } }] },
+    error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['A2'], glide: -3, attack: 0.004, release: 0.7, gain: 0.34, filter: { type: 'lowpass', hz: 700 } }] },
+  },
+}

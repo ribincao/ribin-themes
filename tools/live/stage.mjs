@@ -102,6 +102,12 @@ export const SCENES = [
     roles: { accent: '#e0a548', danger: '#ff6b66', success: '#74bf8c', warning: '#e8b850', pro: '#93a2ff' },
     gray: { 'surface-0': '#090b15', 'surface-1': '#0f121f', 'surface-2': '#161a29', 'surface-3': '#1e2233', 'text-primary': '#f6efe2', 'text-secondary': '#d1c9ba', 'text-muted': '#a59e93' },
   },
+  {
+    id: 'paper-lantern', title: 'Paper Lantern', window: 'dark', glass: { blur: 3, tint: '#120f22', opacity: 0.44 },
+    still: { until: 6, ev: [[0, 'set', 'turns', 11], [0, 'set', 'busy', 1], [1, 'move', 0.62, 0.55]] },
+    roles: { accent: '#f08a58', danger: '#ff6a62', success: '#74c096', warning: '#efb654', pro: '#a79aff' },
+    gray: { 'surface-0': '#0f0c1c', 'surface-1': '#161226', 'surface-2': '#1e1930', 'surface-3': '#27213b', 'text-primary': '#faf0e4', 'text-secondary': '#d8cbc0', 'text-muted': '#ada099' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
 /** The drawing under a scene, with the size an <img> needs to draw it sharp. */

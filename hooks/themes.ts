@@ -57,6 +57,7 @@ export type LiveScene =
   | 'aurora'
   | 'y2k-autumn'
   | 'brass-orrery'
+  | 'paper-lantern'
 
 /** One theme: what the card and the list say, the glass over it, and its scene: a function that builds one SVG. The SVG's
  *  own CSS animates it, or it is a still that a shader plays over (see ./interactive). A scene says whether it is dark or

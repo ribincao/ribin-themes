@@ -19,6 +19,7 @@ import { still as y2kRiversideStill } from './y2k-riverside/still'
 import { still as auroraStill } from './aurora/still'
 import { still as y2kAutumnStill } from './y2k-autumn/still'
 import { still as brassOrreryStill } from './brass-orrery/still'
+import { still as paperLanternStill } from './paper-lantern/still'
 import {
   AURORA_SOUND,
   BRASS_ORRERY_SOUND,
@@ -27,6 +28,7 @@ import {
   INK_MOUNTAINS_SOUND,
   LIQUID_CHROME_SOUND,
   NOTEBOOK_SOUND,
+  PAPER_LANTERN_SOUND,
   RAIN_ON_GLASS_SOUND,
   SKY_LANTERNS_SOUND,
   SOAP_BUBBLE_SOUND,
@@ -217,5 +219,17 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'dark',
     sound: BRASS_ORRERY_SOUND,
     colors: LIVE_COLORS['brass-orrery'],
+  },
+  {
+    id: 'paper-lantern',
+    title: 'Paper Lantern',
+    blurb: 'A shadow box of cut paper with a lamp behind it. The pointer is the lamp; each finished turn lights a window.',
+    window: 'dark',
+    glass: { blur: 3, tint: '#120f22', opacity: 0.44 },
+    scene: paperLanternStill,
+    shader: 'paper-lantern',
+    ground: 'dark',
+    sound: PAPER_LANTERN_SOUND,
+    colors: LIVE_COLORS['paper-lantern'],
   },
 ]
