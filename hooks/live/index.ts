@@ -24,6 +24,7 @@ import { still as nightTrainStill } from './night-train/still'
 import { still as livingAtlasStill } from './living-atlas/still'
 import { still as silkEmbroideryStill } from './silk-embroidery/still'
 import { still as prismStill } from './prism/still'
+import { still as stormLightStill } from './storm-light/still'
 import {
   AURORA_SOUND,
   BRASS_ORRERY_SOUND,
@@ -42,6 +43,7 @@ import {
   SOAP_BUBBLE_SOUND,
   STAINED_GLASS_SOUND,
   STATION_07_SOUND,
+  STORM_LIGHT_SOUND,
   Y2K_AUTUMN_SOUND,
   Y2K_RIVERSIDE_SOUND,
   ZEN_GARDEN_SOUND,
@@ -287,5 +289,17 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'light',
     sound: PRISM_SOUND,
     colors: LIVE_COLORS['prism'],
+  },
+  {
+    id: 'storm-light',
+    title: 'Storm Light',
+    blurb: 'A lighthouse over a real sea in three dimensions. The beam goes where you point; each finished turn brings a ship in.',
+    window: 'dark',
+    glass: { blur: 3, tint: '#0a1016', opacity: 0.44 },
+    scene: stormLightStill,
+    shader: 'storm-light',
+    ground: 'dark',
+    sound: STORM_LIGHT_SOUND,
+    colors: LIVE_COLORS['storm-light'],
   },
 ]

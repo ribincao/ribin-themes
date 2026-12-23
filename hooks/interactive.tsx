@@ -87,6 +87,8 @@ export function overShader(
       return <Shader module="./live/silk-embroidery/scene.ts" values={values}>{still}</Shader>
     case 'prism':
       return <Shader module="./live/prism/scene.ts" values={values}>{still}</Shader>
+    case 'storm-light':
+      return <Shader module="./live/storm-light/scene.ts" values={values}>{still}</Shader>
   }
 
   // Reached only by a name with no case above, which the type checker refuses on this line.

@@ -132,6 +132,12 @@ export const SCENES = [
     roles: { accent: '#3a52b4', danger: '#b02a3c', success: '#22735a', warning: '#8a620c', pro: '#7a42a0' },
     gray: { 'surface-0': '#e3e7ed', 'surface-1': '#edf0f5', 'surface-2': '#f7f9fb', 'surface-3': '#f7f9fb', 'text-primary': '#1b1e25', 'text-secondary': '#40454f', 'text-muted': '#585e69' },
   },
+  {
+    id: 'storm-light', title: 'Storm Light', window: 'dark', glass: { blur: 3, tint: '#0a1016', opacity: 0.44 },
+    still: { until: 16, ev: [[0, 'set', 'turns', 9], [1, 'move', 0.42, 0.36]] },
+    roles: { accent: '#efb765', danger: '#ff6d63', success: '#6cc09c', warning: '#e8b550', pro: '#8fa8ff' },
+    gray: { 'surface-0': '#080d12', 'surface-1': '#0e151b', 'surface-2': '#151e25', 'surface-3': '#1d2831', 'text-primary': '#f0f2ef', 'text-secondary': '#c8cecd', 'text-muted': '#9aa3a5' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
 /** The drawing under a scene, with the size an <img> needs to draw it sharp. */

@@ -388,3 +388,23 @@ export const PRISM_SOUND: Sound = {
     error: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['A3'], glide: -6, attack: 0.006, release: 0.5, gain: 0.34 }] },
   },
 }
+
+/** A gale heard from the cliff: surf that comes and goes, wind, and a buoy's bell a long way out. */
+export const STORM_LIGHT_SOUND: Sound = {
+  ambience: {
+    reverb: 0.3,
+    layers: [
+      { wave: 'brown', drone: true, gain: 0.42, filter: { type: 'lowpass', hz: 260, to: 480 }, tremolo: { hz: 0.125, depth: 0.55 } },
+      { wave: 'pink', drone: true, gain: 0.16, filter: { type: 'bandpass', hz: 480, to: 1050 }, tremolo: { hz: 0.0625, depth: 0.6 } },
+      { wave: 'white', drone: true, gain: 0.035, filter: { type: 'highpass', hz: 4600 }, tremolo: { hz: 0.1875, depth: 0.4 } },
+      { wave: 'sine', notes: ['E4', 'E4', 'G4'], scatter: 0.03, attack: 0.004, release: 1.2, gain: 0.05 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.35, layers: [{ wave: 'brown', attack: 0.12, release: 0.9, gain: 0.55, filter: { type: 'lowpass', hz: 300, to: 900 } }, { wave: 'white', attack: 0.25, release: 0.6, gain: 0.08, filter: { type: 'bandpass', hz: 2600, to: 1500 } }] },
+    send: { reverb: 0.3, layers: [{ wave: 'pink', attack: 0.05, release: 0.35, gain: 0.28, filter: { type: 'bandpass', hz: 600, to: 1500 } }] },
+    done: { reverb: 0.5, layers: [{ wave: 'triangle', notes: ['E3', 'B3'], attack: 0.07, release: 1, gain: 0.2, filter: { type: 'lowpass', hz: 700 } }, { wave: 'sine', notes: ['E5'], attack: 0.004, release: 0.9, gain: 0.08 }] },
+    ask: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['B4', 0, 'B4'], step: 0.14, attack: 0.004, release: 0.24, gain: 0.28 }] },
+    error: { reverb: 0.35, layers: [{ wave: 'triangle', notes: ['E2'], glide: -2, attack: 0.05, release: 0.9, gain: 0.36, filter: { type: 'lowpass', hz: 420 } }] },
+  },
+}
