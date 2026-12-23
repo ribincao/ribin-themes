@@ -15,6 +15,7 @@ const HINTS = {
   'station-07': 'The pointer is a lamp. Press and drag to scrape the wet paint.',
   'liquid-chrome': 'The pointer is a magnet. Press to burst the metal.',
   'stained-glass': 'The pointer is the sun behind the wall. Press to light the panes.',
+  'brass-orrery': 'The pointer is a candle. Press to wind the machine.',
   corkboard: 'Pass the pointer over the cards. Press to knock on the board.',
   notebook: 'Move to draw in pencil. Press and drag for ink.',
   'y2k-riverside': 'Press the sky for fireworks. Run the pointer over the water.',
@@ -22,7 +23,7 @@ const HINTS = {
   'y2k-autumn': 'The pointer is a lantern, and a wind. Press to throw leaves up.',
 }
 // The newest first: they make the best opening.
-const FIRST = ['stained-glass', 'station-07', 'liquid-chrome']
+const FIRST = ['brass-orrery', 'stained-glass', 'station-07', 'liquid-chrome']
 const thumbs = JSON.parse(/= (\{[\s\S]*\})/.exec(readFileSync(`${root}/hooks/live/thumbs.ts`, 'utf8'))[1])
 const order = [...FIRST.map(id => SCENES.find(s => s.id === id)), ...SCENES.filter(s => !FIRST.includes(s.id))]
 const scenes = order.map(s => ({ id: s.id, title: s.title, hint: HINTS[s.id], vars: varsOf(s), dark: s.window === 'dark', hasPlate: s.hasPlate, still: 'data:image/svg+xml;base64,' + Buffer.from(plateOf(s) ?? readFileSync(`${root}/preview/${s.id}.svg`)).toString('base64'), program: programOf(s.id) }))
@@ -83,7 +84,7 @@ const app = () => {
 }
 
 mkdirSync(`${root}/docs/live`, { recursive: true })
-const SHORT = { 'stained-glass': 'Glass', 'liquid-chrome': 'Chrome', 'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'y2k-riverside': 'Riverside', 'y2k-autumn': 'Autumn' }
+const SHORT = { 'brass-orrery': 'Orrery', 'stained-glass': 'Glass', 'liquid-chrome': 'Chrome', 'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'y2k-riverside': 'Riverside', 'y2k-autumn': 'Autumn' }
 const REPO = 'https://github.com/ribincao/ribin-themes'
 const SITE = 'https://themes.caolibin.com'
 const WHAT = 'Live backdrops for the Claude desktop app. They answer your pointer and change as Claude works.'

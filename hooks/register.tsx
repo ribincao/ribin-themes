@@ -30,11 +30,12 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
-  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome', 'stained-glass': 'Glass',
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome', 'stained-glass': 'Glass', 'brass-orrery': 'Orrery',
   corkboard: 'Corkboard', notebook: 'Notebook', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
+const PICKER_COLUMNS = 5
 // The picker's keys, in the order of LIVE_THEMES. `0` is off.
-const PICKER_KEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', '1', '2', '3', '4', '5', '6']
+const PICKER_KEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', '1', '2', '3', '4', '5', '6', '7']
 const SHOW_MS = 7000
 // The desktop app starts a moving picture about two and a half seconds after a shader leaves the window, so a show over
 // a theme with a shader runs that much longer, or its last bursts are cut. Where its shader was not playing, the show
@@ -1286,11 +1287,11 @@ export const register: Register = on => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const now = await read($, choice)
 
-    // ribin-themes: the /my-themes picker, rows of seven equal tiles: a thumbnail and a short button each.
+    // ribin-themes: the /my-themes picker, rows of five equal tiles: a thumbnail and a short button each.
     if (now.gallery === true && (e.surface === 'desktop' || e.surface === 'mobile')) {
       const { Box, Text, Button, Svg } = $.ui.resolve(e)
       const tiles = LIVE_THEMES.map((theme, i) => ({ theme, hotkey: PICKER_KEYS[i] }))
-      const rows = [tiles.slice(0, 7), tiles.slice(7)]
+      const rows = Array.from({ length: Math.ceil(tiles.length / PICKER_COLUMNS) }, (_, r) => tiles.slice(r * PICKER_COLUMNS, (r + 1) * PICKER_COLUMNS))
 
       return (
         <Box flexDirection="column" borderStyle="round" paddingX={1} gap="xs">
@@ -1304,12 +1305,12 @@ export const register: Register = on => {
               <Button key="gallery-close" label="Close" role="dismiss" onPress={() => closeGallery($)} />
             </Box>
           </Box>
-          {/* A fixed 7-column grid: every tile (and every filler in a short row) is the same width, so columns line up. */}
+          {/* A fixed grid: every tile (and every filler in a short row) is the same width, so columns line up. */}
           {rows.map((row, r) => (
             <Box key={`gallery-row-${r}`} flexDirection="row" justifyContent="space-between">
-              {[...row, ...Array.from({ length: 7 - row.length }, () => undefined)].map((tile, j) => {
+              {[...row, ...Array.from({ length: PICKER_COLUMNS - row.length }, () => undefined)].map((tile, j) => {
                 if (tile === undefined) {
-                  return <Box key={`tile-empty-${r}-${j}`} width="14%" />
+                  return <Box key={`tile-empty-${r}-${j}`} width="20%" />
                 }
 
                 const { theme, hotkey } = tile
@@ -1317,7 +1318,7 @@ export const register: Register = on => {
                 const thumb = LIVE_THUMBS[theme.id]
 
                 return (
-                  <Box key={`tile-${theme.id}`} flexDirection="column" alignItems="center" gap="xs" width="14%">
+                  <Box key={`tile-${theme.id}`} flexDirection="column" alignItems="center" gap="xs" width="20%">
                     {thumb === undefined ? <Box /> : <Svg source={thumb} alt={theme.title} width={92} height={52} />}
                     <Button
                       key={`tile-btn-${theme.id}`}

@@ -43,7 +43,7 @@ const backdrop = (scene: string) =>
   ({ plugin: 'ribin-themes', component: 'Backdrop', requestId: 'b', surface: 'desktop', props: { plugin: 'ribin-themes', scene } }) as any
 
 test('every live scene has a still that fits, a thumbnail, a sound and colors', async () => {
-  expect(LIVE_THEMES.length).toBe(14)
+  expect(LIVE_THEMES.length).toBe(15)
   for (const theme of LIVE_THEMES) {
     expect(sceneOf(theme).length < 120_000).toBe(true)
     expect(LIVE_THUMBS[theme.id] !== undefined).toBe(true)
@@ -95,7 +95,7 @@ test('the scene follows a turn: busy, asking, done, and a stopped or a subagent 
   await ui.unmount()
 })
 
-test('the picker shows all fourteen, and a press applies one', async ($, on) => {
+test('the picker shows all fifteen, and a press applies one', async ($, on) => {
   const { sets } = engine(on)
   await $.session.start({ cwd: '/p', surface: 'desktop', isInteractive: true })
   await $.command.run({ command: 'my-themes', args: '' } as any)

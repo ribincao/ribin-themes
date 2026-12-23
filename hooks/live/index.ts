@@ -18,8 +18,10 @@ import { still as notebookStill } from './notebook/still'
 import { still as y2kRiversideStill } from './y2k-riverside/still'
 import { still as auroraStill } from './aurora/still'
 import { still as y2kAutumnStill } from './y2k-autumn/still'
+import { still as brassOrreryStill } from './brass-orrery/still'
 import {
   AURORA_SOUND,
+  BRASS_ORRERY_SOUND,
   CORKBOARD_SOUND,
   EVENT_HORIZON_SOUND,
   INK_MOUNTAINS_SOUND,
@@ -203,5 +205,17 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'light',
     sound: STAINED_GLASS_SOUND,
     colors: LIVE_COLORS['stained-glass'],
+  },
+  {
+    id: 'brass-orrery',
+    title: 'Brass Orrery',
+    blurb: 'A planetary machine on midnight velvet. The pointer is a candle; press to wind it. Each turn brings the moon nearer full.',
+    window: 'dark',
+    glass: { blur: 3, tint: '#0a0c18', opacity: 0.42 },
+    scene: brassOrreryStill,
+    shader: 'brass-orrery',
+    ground: 'dark',
+    sound: BRASS_ORRERY_SOUND,
+    colors: LIVE_COLORS['brass-orrery'],
   },
 ]

@@ -96,6 +96,12 @@ export const SCENES = [
     roles: { accent: '#ff9a3c', danger: '#ff6a58', success: '#86bd6e', warning: '#f0b84a', pro: '#93a5ff' },
     gray: { 'surface-0': '#110c16', 'surface-1': '#19121f', 'surface-2': '#221929', 'surface-3': '#2b2033', 'text-primary': '#fbf1e6', 'text-secondary': '#dccdc1', 'text-muted': '#b1a198' },
   },
+  {
+    id: 'brass-orrery', title: 'Brass Orrery', window: 'dark', glass: { blur: 3, tint: '#0a0c18', opacity: 0.42 },
+    still: { until: 6, ev: [[0, 'set', 'turns', 9], [1, 'move', 0.7, 0.72]] },
+    roles: { accent: '#e0a548', danger: '#ff6b66', success: '#74bf8c', warning: '#e8b850', pro: '#93a2ff' },
+    gray: { 'surface-0': '#090b15', 'surface-1': '#0f121f', 'surface-2': '#161a29', 'surface-3': '#1e2233', 'text-primary': '#f6efe2', 'text-secondary': '#d1c9ba', 'text-muted': '#a59e93' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
 /** The drawing under a scene, with the size an <img> needs to draw it sharp. */

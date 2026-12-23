@@ -273,3 +273,22 @@ export const STAINED_GLASS_SOUND: Sound = {
     error: { reverb: 0.45, layers: [{ wave: 'triangle', notes: ['D3'], glide: -3, attack: 0.01, release: 0.8, gain: 0.32, filter: { type: 'lowpass', hz: 620 } }] },
   },
 }
+
+/** A clockmaker's room at night: soft ticks out of step, a low hum of the case, and a small bell far off. */
+export const BRASS_ORRERY_SOUND: Sound = {
+  ambience: {
+    reverb: 0.25,
+    layers: [
+      { wave: 'brown', drone: true, gain: 0.16, filter: { type: 'lowpass', hz: 180 }, tremolo: { hz: 0.0625, depth: 0.3 } },
+      { wave: 'triangle', notes: [1180, 1320, 1470], scatter: 0.5, glide: -5, attack: 0.002, release: 0.022, gain: 0.05 },
+      { wave: 'sine', notes: ['E5', 'G5', 'B5'], scatter: 0.025, attack: 0.004, release: 1.2, gain: 0.04 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.2, layers: [{ wave: 'triangle', notes: [640, 720, 810, 720, 640], step: 0.05, glide: -6, attack: 0.002, release: 0.035, gain: 0.26 }, { wave: 'white', attack: 0.002, release: 0.02, gain: 0.08, filter: { type: 'bandpass', hz: 3400 } }] },
+    send: { reverb: 0.2, layers: [{ wave: 'triangle', notes: [880, 1100], step: 0.07, glide: -4, attack: 0.002, release: 0.04, gain: 0.24 }] },
+    done: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['E5', 'B4'], step: 0.24, attack: 0.004, release: 1, gain: 0.17 }, { wave: 'sine', notes: ['E6', 'B5'], step: 0.24, attack: 0.003, release: 0.35, gain: 0.045 }] },
+    ask: { reverb: 0.2, layers: [{ wave: 'triangle', notes: [520, 0, 520], step: 0.12, glide: -5, attack: 0.002, release: 0.06, gain: 0.42 }] },
+    error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: [210], glide: -8, attack: 0.003, release: 0.4, gain: 0.4 }] },
+  },
+}
