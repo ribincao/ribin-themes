@@ -350,3 +350,22 @@ export const LIVING_ATLAS_SOUND: Sound = {
     error: { reverb: 0.25, layers: [{ wave: 'triangle', notes: [150], glide: -6, attack: 0.003, release: 0.4, gain: 0.4 }] },
   },
 }
+
+/** A room where someone sews: its air, thread drawn through cloth now and then, and a zither a long way off. */
+export const SILK_EMBROIDERY_SOUND: Sound = {
+  ambience: {
+    reverb: 0.3,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.1, filter: { type: 'bandpass', hz: 540, to: 820 }, tremolo: { hz: 0.0625, depth: 0.4 } },
+      { wave: 'white', scatter: 0.1, attack: 0.08, release: 0.16, gain: 0.035, filter: { type: 'bandpass', hz: 3100, to: 4300 } },
+      { wave: 'triangle', notes: ['D4', 'E4', 'G4', 'A4', 'B4', 'D5'], scatter: 0.055, glide: -0.3, attack: 0.003, release: 1, gain: 0.08, filter: { type: 'lowpass', hz: 1700 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.15, layers: [{ wave: 'triangle', notes: [150, 168, 188], glide: -6, attack: 0.003, release: 0.1, gain: 0.34 }, { wave: 'white', attack: 0.01, release: 0.09, gain: 0.1, filter: { type: 'bandpass', hz: 2600 } }] },
+    send: { reverb: 0.1, layers: [{ wave: 'white', attack: 0.07, release: 0.18, gain: 0.18, filter: { type: 'bandpass', hz: 2500, to: 4200 } }] },
+    done: { reverb: 0.4, layers: [{ wave: 'triangle', notes: ['D4', 'A4', 'D5'], step: 0.13, attack: 0.003, release: 0.8, gain: 0.18, filter: { type: 'lowpass', hz: 2100 } }] },
+    ask: { reverb: 0.2, layers: [{ wave: 'triangle', notes: ['G4', 'G4'], step: 0.15, attack: 0.003, release: 0.18, gain: 0.32, filter: { type: 'lowpass', hz: 1700 } }] },
+    error: { reverb: 0.2, layers: [{ wave: 'triangle', notes: ['D3'], glide: -4, attack: 0.003, release: 0.4, gain: 0.36, filter: { type: 'lowpass', hz: 800 } }] },
+  },
+}

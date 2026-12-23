@@ -22,6 +22,7 @@ import { still as brassOrreryStill } from './brass-orrery/still'
 import { still as paperLanternStill } from './paper-lantern/still'
 import { still as nightTrainStill } from './night-train/still'
 import { still as livingAtlasStill } from './living-atlas/still'
+import { still as silkEmbroideryStill } from './silk-embroidery/still'
 import {
   AURORA_SOUND,
   BRASS_ORRERY_SOUND,
@@ -34,6 +35,7 @@ import {
   NOTEBOOK_SOUND,
   PAPER_LANTERN_SOUND,
   RAIN_ON_GLASS_SOUND,
+  SILK_EMBROIDERY_SOUND,
   SKY_LANTERNS_SOUND,
   SOAP_BUBBLE_SOUND,
   STAINED_GLASS_SOUND,
@@ -259,5 +261,17 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'light',
     sound: LIVING_ATLAS_SOUND,
     colors: LIVE_COLORS['living-atlas'],
+  },
+  {
+    id: 'silk-embroidery',
+    title: 'Silk Embroidery',
+    blurb: 'Blue and green mountains in silk and gold thread. The sheen follows the pointer; Claude sews a blossom each turn.',
+    window: 'light',
+    glass: { blur: 2, tint: '#f6eedf', opacity: 0.44 },
+    scene: silkEmbroideryStill,
+    shader: 'silk-embroidery',
+    ground: 'light',
+    sound: SILK_EMBROIDERY_SOUND,
+    colors: LIVE_COLORS['silk-embroidery'],
   },
 ]

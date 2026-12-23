@@ -120,6 +120,12 @@ export const SCENES = [
     roles: { accent: '#b03324', danger: '#a3262c', success: '#3f7350', warning: '#8d640c', pro: '#4d5f94' },
     gray: { 'surface-0': '#ece5d4', 'surface-1': '#f4eee0', 'surface-2': '#faf6eb', 'surface-3': '#faf6eb', 'text-primary': '#24201b', 'text-secondary': '#4b443a', 'text-muted': '#655c4e' },
   },
+  {
+    id: 'silk-embroidery', title: 'Silk Embroidery', window: 'light', glass: { blur: 2, tint: '#f6eedf', opacity: 0.44 },
+    still: { until: 5, ev: [[0, 'set', 'turns', 11], [0, 'move', 0.3, 0.7]] },
+    roles: { accent: '#1f5f96', danger: '#ad2a2c', success: '#2c7358', warning: '#8d640c', pro: '#7a4a80' },
+    gray: { 'surface-0': '#ece3d2', 'surface-1': '#f4ecdd', 'surface-2': '#faf4e9', 'surface-3': '#faf4e9', 'text-primary': '#241f1a', 'text-secondary': '#4c4339', 'text-muted': '#665b4d' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
 /** The drawing under a scene, with the size an <img> needs to draw it sharp. */
