@@ -210,7 +210,7 @@ const power = (): number => 0.66 + 0.5 * live.busy + 0.1 * sin(time * 0.23)
 const COLUMNS = 260
 const veil = buffer({ scale: 0.5, float: 16, filter: 'linear' })
 const sheets = shapes(
-  { count: COLUMNS * 2, instances: 4, draw: 'strip', cover: 1.4, into: veil, clear: true, blend: 'add' },
+  { count: COLUMNS * 2, instances: 4, draw: 'strip', cover: 5, into: veil, clear: true, blend: 'add' },
   (v, i) => {
     const u = floor(v / 2) / (COLUMNS - 1)
     const up = v % 2
@@ -228,9 +228,12 @@ const sheets = shapes(
     x += st.x * z * 1.7
     const kick = st.z + st.w
     const foot = 0.86 + 0.05 * fold + 0.03 * tight + 0.05 * i
-    const y = foot + up * (1.75 + 0.5 * kick)
-    const depth = max(z - up * 0.12, 0.8)
-    return { at: vec2(((x + up * 0.1) / depth / wide()) * 2, (SKYLINE + y / depth) * 2 - 1), a: vec4(u, up, kick, i), b: vec4(depth, slow, fold, min(abs(st.y) * 3.5, 1)) }
+    const tall = 1.75 + 0.5 * kick
+    // What hangs above the window is not drawn: the app counts all of it, and drops a draw that covers more than it says.
+    const top = up * clamp(((1.04 - SKYLINE) * max(z, 0.8) - foot) / tall, 0.02, 1)
+    const y = foot + top * tall
+    const depth = max(z - top * 0.12, 0.8)
+    return { at: vec2(clamp(((x + top * 0.1) / depth / wide()) * 2, -1.12, 1.12), (SKYLINE + y / depth) * 2 - 1), a: vec4(u, top, kick, i), b: vec4(depth, slow, fold, min(abs(st.y) * 3.5, 1)) }
   },
   s => {
     const u = s.a.x

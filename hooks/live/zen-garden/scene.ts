@@ -305,7 +305,7 @@ const scene2 = picture(p => {
   return vec4(vec3(c * vec3(1.02, 1, 0.965) + (hash(p.pixel.x, p.pixel.y, 3) - 0.5) / 255), 1)
 })
 const underLeaf = shapes(
-  { count: 4, instances: LEAVES, draw: 'strip', cover: 0.05 },
+  { count: 4, instances: LEAVES, draw: 'strip', cover: 0.09 },
   (v, i) => leaf(v, i, true),
   s => {
     const a = maple(s.a.xy, s.b.x * 1.5 + 0.12 + 0.4 * s.b.y).x * s.a.w * (0.42 - 0.25 * s.b.y)
@@ -313,7 +313,7 @@ const underLeaf = shapes(
   },
 )
 const leaves = shapes(
-  { count: 4, instances: LEAVES, draw: 'strip', cover: 0.05 },
+  { count: 4, instances: LEAVES, draw: 'strip', cover: 0.09 },
   (v, i) => leaf(v, i, false),
   s => {
     const q = s.a.xy

@@ -325,7 +325,7 @@ const yours = shapes(
   },
 )
 const big = shapes(
-  { count: 4, instances: 2, draw: 'strip', cover: 0.16 },
+  { count: 4, instances: 2, draw: 'strip', cover: 0.26 },
   (v, i) => {
     const wide = size.x / size.y
     const b = homeOf(i, wide)

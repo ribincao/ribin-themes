@@ -48,10 +48,10 @@ const lampAt = (): vec3 => vec3(towerAt(), LAMP, ROCK)
 const seen = (p: vec3): vec2 => vec2(wide() / 2 + (p.x * ZOOM) / p.z, SKYLINE + ((p.y - EYE) * ZOOM) / p.z)
 /** The way you look through a point of the window. */
 const look = (q: vec2): vec3 => normalize(vec3((q.x - wide() / 2) / ZOOM, (q.y - SKYLINE) / ZOOM, 1))
-/** The same place for the mesh, which divides by the distance itself. */
-const placed = (p: vec3): vec4 => {
+/** The same, as a vertex wants it. Two lanes only: a place with a depth in it (four lanes) is drawn outside the window by the app. */
+const placed = (p: vec3): vec2 => {
   const z = max(p.z, 0.5)
-  return vec4(((p.x * ZOOM) / wide()) * 2, (SKYLINE * 2 - 1) * z + (p.y - EYE) * ZOOM * 2, z * 0.5, z)
+  return vec2(((p.x * ZOOM) / z / wide()) * 2, (SKYLINE + ((p.y - EYE) * ZOOM) / z) * 2 - 1)
 }
 
 // --- What drives it ----------------------------------------------------------------------------------------------------------------
@@ -251,7 +251,7 @@ const water = (v: number, row: number, from: number, to: number, rows: number) =
   const side = v % 2
   const z = from * pow(to / from, (row + side) / rows)
   const u = floor(v / 2) / (COLUMNS - 1)
-  const x = ((u * 1.3 - 0.15 - 0.5) * wide() * (z + 2)) / ZOOM
+  const x = ((u * 1.16 - 0.08 - 0.5) * wide() * (z + 2)) / ZOOM
   const s = sea.sample(vec2(vec2(x, z) / SPAN), 0)
   const g = surge(vec2(x, z))
   // Far off the rows are too wide for the waves: the sea lies down.
@@ -302,8 +302,8 @@ const wash = (s: { a: vec4; b: vec4; uv: vec2; pixel: vec2 }): vec4 => {
   c = vec3(c * (1 - 0.22 * calm(s.uv.x)) * (1 - 0.25 * smoothstep(0.2, 0, s.uv.y)))
   return vec4(clamp(vec3(1 - exp(-c * 1.35) + (hash(s.pixel.x, s.pixel.y, 3) - 0.5) / 255), vec3(0), vec3(1)), 1)
 }
-const farSea = shapes({ count: COLUMNS * 2, instances: FAR_ROWS, draw: 'strip', cover: 0.16 }, (v, i) => water(v, i, 420, ROCK + 0.5, FAR_ROWS), wash)
-const nearSea = shapes({ count: COLUMNS * 2, instances: NEAR_ROWS, draw: 'strip', cover: 0.62 }, (v, i) => water(v, i, ROCK + 0.5, 5.2, NEAR_ROWS), wash)
+const farSea = shapes({ count: COLUMNS * 2, instances: FAR_ROWS, draw: 'strip', cover: 0.7 }, (v, i) => water(v, i, 420, ROCK + 0.5, FAR_ROWS), wash)
+const nearSea = shapes({ count: COLUMNS * 2, instances: NEAR_ROWS, draw: 'strip', cover: 3 }, (v, i) => water(v, i, ROCK + 0.5, 5.4, NEAR_ROWS), wash)
 
 // --- Ships -------------------------------------------------------------------------------------------------------------------------
 // Each finished turn one comes in from the open sea to its berth in the roads.
@@ -313,7 +313,7 @@ const fleet: Buffer = buffer({ size: [SHIPS, 1], float: 32, filter: 'nearest' },
   const was = fleet.at(p.cell).x
   return first ? vec4(isHere, 0, 0, 0) : vec4(isHere > 0.5 ? min(was + dt / 13, 1) : max(was - dt * 0.8, 0), 0, 0, 0)
 })
-const ships = shapes({ count: 4, instances: SHIPS, draw: 'strip', cover: 0.03 }, (v, i) => {
+const ships = shapes({ count: 4, instances: SHIPS, draw: 'strip', cover: 0.18 }, (v, i) => {
   const f = fleet.at(vec2(i, 0)).x
   const go = 1 - sq(1 - f)
   // Three lines of them, the nearer ones larger.
@@ -358,7 +358,7 @@ const ships = shapes({ count: 4, instances: SHIPS, draw: 'strip', cover: 0.03 },
 })
 
 // --- The rock and the tower --------------------------------------------------------------------------------------------------------
-const tower = shapes({ count: 4, instances: 1, draw: 'strip', cover: 0.24 }, v => {
+const tower = shapes({ count: 4, instances: 1, draw: 'strip', cover: 0.58 }, v => {
   const c = corner(v)
   const o = vec2(c.x * 11, c.y * 10.5 + 8.5)
   return { at: placed(vec3(towerAt() + o.x, o.y, ROCK)), a: vec4(o, 0, 0) }

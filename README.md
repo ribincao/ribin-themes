@@ -66,6 +66,7 @@ node tools/live/page.mjs               # docs/live/index.html
 node tools/live/card.mjs               # docs/live/card.jpg, the picture shared links show
 npx wrangler deploy                    # themes.caolibin.com (only docs/live/ is served; needs my Cloudflare login)
 claude plugin validate .               # what each shader costs, and whether the app takes it
+node tools/live/cover.mjs [id ...]     # whether each `shapes` draw stays within the `cover` it declares
 claude plugin test .
 ```
 
@@ -79,6 +80,7 @@ claude plugin test .
 What to know before changing one:
 
 - Run `validate` after every edit: a scene can look right in a browser and still be refused for its cost. Scattered reads of a large texture cost the most, so lookups stay at 512 x 128 or smaller.
+- Two things look right in a browser and pass `validate`, and still go missing in the app. A vertex's `at` must be a `vec2`: the types allow a `vec4`, but the compiler writes two lanes and a fixed depth (`compile.mjs` refuses one). And a `shapes` draw should cover no more than its `cover`, in windows of 1512 x 945 points, at the window sizes people use: `cover.mjs` measures it.
 - Work done once at the start counts too: Aurora's mountains took a second to walk on a weak GPU until their heights went into a 512 x 128 texture first.
 - The app freezes a scene that flashes a spot more than three times a second. Large dark shapes swept to and fro under the pointer are the usual cause; Ink Mountains thins its ink where it moves for this reason.
 - A Claude Code that does not know an event refuses the whole module, so the scenes follow the session through long-standing events (`turn.start`, `turn.complete`, `classic.PermissionRequest`, `classic.PostToolUse`), not the newer `session.state`.

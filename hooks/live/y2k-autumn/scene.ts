@@ -122,7 +122,7 @@ const leaves: Buffer = buffer({ size: [MANY, 1], float: 32, filter: 'nearest' },
 })
 const fall = buffer({ size: [W, H], filter: 'nearest' })
 const drawn = shapes(
-  { count: 4, instances: MANY, draw: 'strip', cover: 0.05, into: fall, clear: true },
+  { count: 4, instances: MANY, draw: 'strip', cover: 0.14, into: fall, clear: true },
   (v, i) => {
     const s = leaves.at(vec2(i, 0))
     const c = vec2((v % 2) * 2 - 1, floor(v / 2) * 2 - 1)

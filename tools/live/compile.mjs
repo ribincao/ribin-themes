@@ -298,6 +298,8 @@ ${t} sstep(${t} a,${t} b,${t} x){${t} k=clamp(sdiv(x-a,b-a),${t}(0),${t}(1));ret
       return { ...base, vs: VS, fs: `${HEAD}${samplers(b.used)}${LIB}\n${b.tables}\nout vec4 oC;void main(){\n${b.code}\noC=${wide(b.v, 4)};}`, reads: b.used }
     }
     const a = build(p.place, [new G('float', 'float(gl_VertexID)'), new G('float', 'float(gl_InstanceID)')]), r = a.v
+    // The app's compiler writes the place as two lanes and a fixed depth: four lanes go wrong there without a word.
+    if (g(r.at).t !== 'vec2') fail({ loc: { start: { line: p.line } } }, `${p.name}: a vertex's at must be a vec2, not a ${g(r.at).t}`)
     const at = g(r.at), hide = r.hide === undefined ? 'false' : g(r.hide).s
     const vs = `${HEAD}${samplers(a.used)}${LIB}\n${a.tables}\nout vec4 vA,vB;void main(){\n${a.code}\nvA=${r.a === undefined ? 'vec4(0)' : pad4(r.a)};vB=${r.b === undefined ? 'vec4(0)' : pad4(r.b)};
 gl_Position=${at.t === 'vec4' ? at.s : at.t === 'vec3' ? `vec4(${at.s},1.)` : `vec4(${at.s},0.,1.)`};gl_PointSize=${r.size === undefined ? '1.' : `clamp(${g(r.size).s}/uPx,1.,64.)`};if(${hide})gl_Position=vec4(2.,2.,2.,1.);}`

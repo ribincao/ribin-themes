@@ -227,7 +227,10 @@ const path: Buffer = buffer({ size: [RAYS, LEGS * 2], float: 32, filter: 'neares
   const hit = meet(o, d)
   const spot = vec2(o + d * hit.t)
   if (hit.t > END - 0.01) {
-    return isLight ? vec4(0) : vec4(spot, d)
+    // Nothing more in its way: it is drawn as far as the edge of the window, and no farther.
+    const outX = abs(d.x) < 0.0001 ? 9 : ((d.x > 0 ? wide() : 0) - o.x) / d.x
+    const outY = abs(d.y) < 0.0001 ? 9 : ((d.y > 0 ? 1 : 0) - o.y) / d.y
+    return isLight ? vec4(0) : vec4(o + d * clamp(min(outX, outY) + 0.01, 0, END), d)
   }
   const index = indexOf(hueOf(i))
   const eta = hit.inside > 0.5 ? index : 1 / index
@@ -260,7 +263,7 @@ const spectrum = (h: number): vec3 =>
     1.0303 * exp(-sq((h - 0.78) / 0.17)),
   )
 const field = buffer({ scale: 0.6, float: 16 })
-const light = shapes({ count: 2, instances: RAYS * (LEGS - 1), draw: 'lines', cover: 0.6, into: field, blend: 'add', clear: true }, (v, k) => {
+const light = shapes({ count: 2, instances: RAYS * (LEGS - 1), draw: 'lines', cover: 1.7, into: field, blend: 'add', clear: true }, (v, k) => {
   const i = k % RAYS
   const leg = floor(k / RAYS)
   const a = path.at(vec2(i, leg))

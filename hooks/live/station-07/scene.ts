@@ -268,7 +268,7 @@ const ship = (v: number, i: number) => {
   const spot = toPoint(vec2(at + vec2(c.x * flip, -c.y * 0.5) * long * 1.15))
   return { at: vec2((spot / size) * 2 - 1), a: vec4(c.x * 1.15, c.y * 0.575, long, run), b: vec4(see, haze, i, 0), hide: see < 0.01 }
 }
-const ships = shapes({ count: 4, instances: CRUISE + 15, draw: 'strip', cover: 0.06 }, ship, s => {
+const ships = shapes({ count: 4, instances: CRUISE + 15, draw: 'strip', cover: 0.08 }, ship, s => {
   const d = toDesign(s.point)
   const lean = slope(s.uv)
   // The paint it is made of pulls its outline about.
@@ -306,7 +306,7 @@ const LAMPS = table([
   [1244, 212, 5, 0], [1330, 220, 5, 0], [1416, 232, 5, 0], [1478, 252, 4, 0], [1188, 290, 5, 0], [1244, 296, 5, 0], [1306, 326, 5, 0],
   [1206, 358, 5, 0], [1232, 394, 5, 0], [640, 8, 8, 1], [568, 56, 6, 1], [1250, 110, 8, 1], [1116, 188, 6, 1], [1298, 160, 6, 1], [1467, 172, 6, 1],
 ])
-const lamps = shapes({ count: 4, instances: 43, draw: 'strip', cover: 0.06, blend: 'add' }, (v, i) => {
+const lamps = shapes({ count: 4, instances: 43, draw: 'strip', cover: 0.12, blend: 'add' }, (v, i) => {
   const l = LAMPS.at(i)
   const m = mood.at(vec2(0, 0))
   const h = hash(i, 3, 51)

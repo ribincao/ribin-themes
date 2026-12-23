@@ -230,7 +230,7 @@ const note = (v: number, i: number, isShade: boolean) => {
   return { at: place(at), a: vec4(l, i, off), b: vec4(flat, t, s.z) }
 }
 const under = shapes(
-  { count: (ROWS + 1) * 2, instances: 2, draw: 'strip', cover: 0.16 },
+  { count: (ROWS + 1) * 2, instances: 2, draw: 'strip', cover: 0.18 },
   (v, i) => note(v, i, true),
   s => {
     const n = NOTES.at(s.a.z)
@@ -241,7 +241,7 @@ const under = shapes(
   },
 )
 const notes = shapes(
-  { count: (ROWS + 1) * 2, instances: 2, draw: 'strip', cover: 0.1 },
+  { count: (ROWS + 1) * 2, instances: 2, draw: 'strip', cover: 0.13 },
   (v, i) => note(v, i, false),
   s => {
     const n = NOTES.at(s.a.z)
@@ -346,7 +346,7 @@ const inTri = (q: vec2, a: vec2, b: vec2, c: vec2): number => {
   return max(step(0, min(s1, min(s2, s3))), step(max(s1, max(s2, s3)), 0))
 }
 const plane = shapes(
-  { count: 4, instances: 2, draw: 'strip', cover: 0.04 },
+  { count: 4, instances: 2, draw: 'strip', cover: 0.08 },
   (v, i) => {
     const t = moves.at(vec2(2, 0)).y
     const isUp = t < 6.5 ? 1 : 0

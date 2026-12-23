@@ -286,7 +286,7 @@ const PANES = table([
   [-0.0125, 0.558, 0.0068, 0.0145], [0.0125, 0.558, 0.0068, 0.0145],
   [-0.044, 0.35, 0.015, 0.019], [0, 0.35, 0.015, 0.019], [0.044, 0.35, 0.015, 0.019], [-0.021, 0.439, 0.0125, 0.018], [0.021, 0.439, 0.0125, 0.018],
 ])
-const panes = shapes({ count: 4, instances: 15, draw: 'strip', cover: 0.05 }, (v, i) => {
+const panes = shapes({ count: 4, instances: 15, draw: 'strip', cover: 0.22 }, (v, i) => {
   const w = PANES.at(i)
   const at = vec2(vec2(i < 10 ? pagodaAt() : HALL, 0) + w.xy - lean(5))
   const on = smoothstep(i + 0.1, i + 0.95, drive.at(vec2(1, 0)).y)

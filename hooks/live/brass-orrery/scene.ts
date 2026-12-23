@@ -128,13 +128,15 @@ const cast = (at: vec2, high: number): vec2 => {
   const d = vec2(at - candle())
   return vec2(d * min(high / 0.2, 0.05 / max(length(d), 0.001)))
 }
-const gears = shapes({ count: 4, instances: COUNT * 2, draw: 'strip', cover: 0.55 }, (v, k) => {
+const gears = shapes({ count: 4, instances: COUNT * 2, draw: 'strip', cover: 2 }, (v, k) => {
   const i = floor(k / 2)
   const isShade = k % 2 < 0.5
   const g = PLACE.at(i)
   const at = vec2(fromSide(g.x), g.y)
-  const c = vec2(corner(v) * (g.z + (isShade ? 0.03 : 0.012)))
   const off = isShade ? cast(at, 0.018) : vec2(0)
+  const whole = vec2(corner(v) * (g.z + (isShade ? 0.03 : 0.012)))
+  // Cut to the window: the two at the back stand half outside it.
+  const c = vec2(clamp(vec2(at + off + whole), vec2(-0.01), vec2(wide() + 0.01, 1.01)) - at - off)
   return { at: vec2(((at + c + off) / vec2(wide(), 1)) * 2 - 1), a: vec4(c, i, isShade ? 1 : 0), b: vec4(at, 0, 0), hide: isNarrow() && i !== 1 && i < 8 }
 }, s => {
   const i = floor(s.a.z + 0.5)
@@ -236,7 +238,7 @@ const moonFace = (n: vec2): number => {
 }
 const PLATES = 3
 // 0 the frame the planets go in, 1 the moon's dial, 2 the balance.
-const plates = shapes({ count: 4, instances: PLATES * 2, draw: 'strip', cover: 0.4 }, (v, k) => {
+const plates = shapes({ count: 4, instances: PLATES * 2, draw: 'strip', cover: 0.95 }, (v, k) => {
   const i = floor(k / 2)
   const isShade = k % 2 < 0.5
   const r = i === 0 ? SUN[2] : i === 1 ? MOON[2] : WHEEL[2]

@@ -374,7 +374,7 @@ const route = shapes({ count: 4, instances: DASHES * (STOPS - 1), draw: 'strip',
   return vec4(vec3(vec3(0.74, 0.17, 0.13) * a), a)
 })
 // At each place a ring; once it is reached, a flag. Shadows first, then what throws them.
-const flags = shapes({ count: 4, instances: STOPS * 2, draw: 'strip', cover: 0.03 }, (v, k) => {
+const flags = shapes({ count: 4, instances: STOPS * 2, draw: 'strip', cover: 0.2 }, (v, k) => {
   const isShade = k < STOPS ? 1 : 0
   const i = k % STOPS
   const at = place(i)

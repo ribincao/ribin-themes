@@ -187,7 +187,7 @@ const sheet = (v: number, i: number, isShade: boolean) => {
   return { at: place(isShade ? cast : up), a: vec4(l, i, off), b: vec4(flat, t, s.z) }
 }
 const shade = shapes(
-  { count: (ROWS + 1) * 2, instances: MANY, draw: 'strip', cover: 0.3 },
+  { count: (ROWS + 1) * 2, instances: MANY, draw: 'strip', cover: 0.52 },
   (v, i) => sheet(v, i, true),
   s => {
     const c = CARDS.at(s.a.z)
@@ -223,7 +223,7 @@ const zed = (q: vec2): number => {
   return min(bar, slash)
 }
 const cards = shapes(
-  { count: (ROWS + 1) * 2, instances: MANY, draw: 'strip', cover: 0.22 },
+  { count: (ROWS + 1) * 2, instances: MANY, draw: 'strip', cover: 0.33 },
   (v, i) => sheet(v, i, false),
   s => {
     const c = CARDS.at(s.a.z)
@@ -296,7 +296,7 @@ const cards = shapes(
 )
 // The sprig under the list, cut out of the drawing by its green.
 const sprig = shapes(
-  { count: 4, instances: 2, draw: 'strip', cover: 0.05 },
+  { count: 4, instances: 2, draw: 'strip', cover: 0.1 },
   (v, i) => {
     const c = corner(v)
     const d = vec2(324 + c.x * 102, 724 + c.y * 70)
@@ -397,7 +397,7 @@ const wire = shapes(
   },
 )
 const glow = shapes(
-  { count: 4, instances: 15, draw: 'strip', cover: 0.5, blend: 'add' },
+  { count: 4, instances: 15, draw: 'strip', cover: 1.4, blend: 'add' },
   (v, i) => {
     const c = corner(v)
     return { at: place(vec2(wireAt(bulbX(i)) + vec2(0, 13) + c * 120)), a: vec4(c, i, lightOf(i)) }
@@ -409,7 +409,7 @@ const glow = shapes(
   },
 )
 const bulbs = shapes(
-  { count: 4, instances: 15, draw: 'strip', cover: 0.02 },
+  { count: 4, instances: 15, draw: 'strip', cover: 0.03 },
   (v, i) => {
     const c = corner(v)
     const lean = 0.09 * sin(time * 1.1 + i * 1.7) * (0.35 + live.busy)

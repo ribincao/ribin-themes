@@ -141,7 +141,7 @@ const lobe = (f: number, n: vec2): vec4 => {
   return vec4(w, n * w, 0)
 }
 const field = buffer({ scale: 0.75, float: 16 })
-const balls = shapes({ count: 4, instances: DROPS + 1, draw: 'strip', cover: 0.5, into: field, blend: 'add', clear: true }, (v, i) => {
+const balls = shapes({ count: 4, instances: DROPS + 1, draw: 'strip', cover: 0.85, into: field, blend: 'add', clear: true }, (v, i) => {
   const c = corner(v)
   const g = magnet()
   let at = vec2(0)
@@ -161,7 +161,7 @@ const balls = shapes({ count: 4, instances: DROPS + 1, draw: 'strip', cover: 0.5
 }, s => lobe(1 - dot(s.a.xy, s.a.xy), vec2(s.a.xy)))
 
 const SPIKES = 70
-const spikes = shapes({ count: 4, instances: SPIKES * 2, draw: 'strip', cover: 0.3, into: field, blend: 'add' }, (v, i) => {
+const spikes = shapes({ count: 4, instances: SPIKES * 2, draw: 'strip', cover: 0.7, into: field, blend: 'add' }, (v, i) => {
   const b = i < SPIKES ? 0 : 1
   const n = i % SPIKES
   const body = drops.at(vec2(b, 0))

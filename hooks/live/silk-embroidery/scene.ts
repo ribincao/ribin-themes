@@ -363,7 +363,7 @@ const bloomAt = (i: number): vec2 => {
   const b = BLOOMS.at(i)
   return vec2(fromSide(b.x), b.y)
 }
-const blooms = shapes({ count: 4, instances: 15, draw: 'strip', cover: 0.08 }, (v, i) => {
+const blooms = shapes({ count: 4, instances: 15, draw: 'strip', cover: 0.12 }, (v, i) => {
   const b = BLOOMS.at(i)
   const at = bloomAt(i)
   const c = vec2(corner(v) * (b.z * 1.12))
