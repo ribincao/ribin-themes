@@ -1059,7 +1059,7 @@ export const register: Register = on => {
     try {
       await $.command.register({
         name: GALLERY_COMMAND,
-        description: 'My own themes as a row of thumbnails: click one (or press its number) to apply it.',
+        description: 'My own themes as a row of thumbnails: click one (or press its key) to apply it.',
       })
     } catch (error) {
       void $.ui.toast(`ribin-themes: /${GALLERY_COMMAND} is not available (${String(error)})`)

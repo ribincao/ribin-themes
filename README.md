@@ -2,43 +2,35 @@
 
 Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 13 of my own and a `/my-themes` picker for them.
 
-### [▶ Try my 13 themes in your browser](https://themes.caolibin.com)
+[![Ribin Themes: live backdrops for the Claude desktop app](docs/live/card.jpg)](https://themes.caolibin.com)
+
+### [▶ Try my 13 themes in your browser: themes.caolibin.com](https://themes.caolibin.com)
 
 Nothing to install: move the pointer, press, and give the mock Claude some work.
 
 ## My themes
 
-Each one is a program for the GPU. It answers the pointer, and it follows what Claude is doing.
-
-| | |
-|---|---|
-| **Event Horizon**<br>![Event Horizon](docs/gifs/event-horizon.gif) | **Rain on Glass**<br>![Rain on Glass](docs/gifs/rain-on-glass.gif) |
-| **Ink Mountains**<br>![Ink Mountains](docs/gifs/ink-mountains.gif) | **Sky Lanterns**<br>![Sky Lanterns](docs/gifs/sky-lanterns.gif) |
-| **Zen Garden**<br>![Zen Garden](docs/gifs/zen-garden.gif) | **Soap Bubble**<br>![Soap Bubble](docs/gifs/soap-bubble.gif) |
-| **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) | **Notebook**<br>![Notebook](docs/gifs/notebook.gif) |
-| **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) | **Aurora**<br>![Aurora](docs/gifs/aurora.gif) |
-| **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) | **Station 07**<br>![Station 07](docs/gifs/station-07.gif) |
-| **Liquid Chrome**<br>![Liquid Chrome](docs/gifs/liquid-chrome.gif) | |
+Each one is a program for the GPU. It answers the pointer, and it follows what Claude is doing. Click a name to play it.
 
 | Scene | Your pointer | Claude works | A turn finishes | Claude waits on you |
 |---|---|---|---|---|
-| **Event Horizon**: a black hole, its light bent along real Schwarzschild paths | Looks around the hole; a press drops hot gas in | Gas feeds the disk | The jets fire | The bright rim breathes |
-| **Rain on Glass**: Taipei through a wet window | Wipes the mist; a press splashes a drop | It rains harder | Taipei 101 takes its next color | The tower's lights breathe |
-| **Ink Mountains**: a scroll painted in a real fluid, for light windows | The wet ink runs, then settles; a press lets ink fall | Wind goes through the mist | A plum blossom opens, up to fifteen | The seal glows |
-| **Sky Lanterns**: festival night on the river at Pingxi | A press lets a lantern go | More lanterns rise | Three go up together | The flames breathe |
-| **Zen Garden**: a dry garden in low sun, for light windows | Rakes the sand; a press sets rings in it | A rake smooths the garden again | A maple leaf falls | The candle breathes |
-| **Soap Bubble**: thin film, with real interference colors | Stirs the film; a press blows a bubble | The film runs faster | Three bubbles go up in a string | Its light breathes |
-| **Station 07**: a wet oil painting of a courtyard under a spaceport, for light windows | A lamp across the thick paint; drag for a palette knife that scrapes it to the drawing | Evening falls, the station lights up, more ships fly | A ship docks | The mast lamps breathe |
-| **Liquid Chrome**: ferrofluid off a 2000 album cover, for light windows | A magnet: the metal leans to it and grows spikes; a press bursts it | A swell of spikes, and the drops circle | A drop falls in and rings the body | It breathes, pink at the rim |
-| **Corkboard**: paper on pins, for light windows | Fans the cards; a press knocks the board | A draft lifts the cards | One more bulb lights, up to fifteen | Today's note glows |
-| **Notebook**: a page by a window, for light windows | Draws in pencil; press and drag for ink | The pencil writes in the margin | A stroke joins the count (正 is five) and the paper plane flies | The pink note lifts and glows |
-| **Y2K Riverside Night**: a pixel city that runs, for dark windows | A sparkler above, ripples below; a press in the sky fires a rocket | Cars fill the road | Three rockets | The lamps on the bank breathe |
-| **Aurora**: curtains of light over a lake | Draws the curtains aside; a press sends a burst along them, or rings over the lake | The storm builds | A wave crosses, and a star falls | The light turns violet |
-| **Y2K Autumn Night**: a pixel terrace in the wind | A lantern and a wind; a press throws leaves up | More wind, a bigger fire indoors | A gust and a falling star | The light in the house breathes |
+| **[Event Horizon](https://themes.caolibin.com/#event-horizon)**: a black hole, its light bent along real Schwarzschild paths | Looks around the hole; a press drops hot gas in | Gas feeds the disk | The jets fire | The bright rim breathes |
+| **[Rain on Glass](https://themes.caolibin.com/#rain-on-glass)**: Taipei through a wet window | Wipes the mist; a press splashes a drop | It rains harder | Taipei 101 takes its next color | The tower's lights breathe |
+| **[Ink Mountains](https://themes.caolibin.com/#ink-mountains)**: a scroll painted in a real fluid, for light windows | The wet ink runs, then settles; a press lets ink fall | Wind goes through the mist | A plum blossom opens, up to fifteen | The seal glows |
+| **[Sky Lanterns](https://themes.caolibin.com/#sky-lanterns)**: festival night on the river at Pingxi | A press lets a lantern go | More lanterns rise | Three go up together | The flames breathe |
+| **[Zen Garden](https://themes.caolibin.com/#zen-garden)**: a dry garden in low sun, for light windows | Rakes the sand; a press sets rings in it | A rake smooths the garden again | A maple leaf falls | The candle breathes |
+| **[Soap Bubble](https://themes.caolibin.com/#soap-bubble)**: thin film, with real interference colors | Stirs the film; a press blows a bubble | The film runs faster | Three bubbles go up in a string | Its light breathes |
+| **[Station 07](https://themes.caolibin.com/#station-07)**: a wet oil painting of a courtyard under a spaceport, for light windows | A lamp across the thick paint; drag for a palette knife that scrapes it to the drawing | Evening falls, the station lights up, more ships fly | A ship docks | The mast lamps breathe |
+| **[Liquid Chrome](https://themes.caolibin.com/#liquid-chrome)**: ferrofluid off a 2000 album cover, for light windows | A magnet: the metal leans to it and grows spikes; a press bursts it | A swell of spikes, and the drops circle | A drop falls in and rings the body | It breathes, pink at the rim |
+| **[Corkboard](https://themes.caolibin.com/#corkboard)**: paper on pins, for light windows | Fans the cards; a press knocks the board | A draft lifts the cards | One more bulb lights, up to fifteen | Today's note glows |
+| **[Notebook](https://themes.caolibin.com/#notebook)**: a page by a window, for light windows | Draws in pencil; press and drag for ink | The pencil writes in the margin | A stroke joins the count (正 is five) and the paper plane flies | The pink note lifts and glows |
+| **[Y2K Riverside Night](https://themes.caolibin.com/#y2k-riverside)**: a pixel city that runs, for dark windows | A sparkler above, ripples below; a press in the sky fires a rocket | Cars fill the road | Three rockets | The lamps on the bank breathe |
+| **[Aurora](https://themes.caolibin.com/#aurora)**: curtains of light over a lake | Draws the curtains aside; a press sends a burst along them, or rings over the lake | The storm builds | A wave crosses, and a star falls | The light turns violet |
+| **[Y2K Autumn Night](https://themes.caolibin.com/#y2k-autumn)**: a pixel terrace in the wind | A lantern and a wind; a press throws leaves up | More wind, a bigger fire indoors | A gust and a falling star | The light in the house breathes |
 
-Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. Play them at [themes.caolibin.com](https://themes.caolibin.com), or clone the repo and open `docs/live/index.html`: one file that loads nothing and works offline.
+Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. To play them offline, clone the repo and open `docs/live/index.html`: one file that loads nothing.
 
-Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for Station 07, the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
+Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for Station 07, Liquid Chrome, the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
 
 ## Install
 
@@ -57,12 +49,11 @@ Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is i
 
 ## Build my themes yourself
 
-The scenes are written by hand, in `hooks/live/<id>/scene.ts`, against Claude Code's shader language. Everything beside them is built (needs Google Chrome; the GIFs need ffmpeg):
+The scenes are written by hand, in `hooks/live/<id>/scene.ts`, against Claude Code's shader language. Everything beside them is built (needs Google Chrome):
 
 ```bash
 npm i --prefix /tmp/rec playwright-core acorn && ln -s /tmp/rec/node_modules node_modules
 node tools/live/build.mjs [id ...]     # stills, thumbnails, app colors, preview/<id>.svg
-node tools/live/record.mjs [id ...]    # docs/gifs/<id>.gif (a few minutes)
 node tools/live/page.mjs               # docs/live/index.html
 node tools/live/card.mjs               # docs/live/card.jpg, the picture shared links show
 npx wrangler deploy                    # themes.caolibin.com (only docs/live/ is served; needs my Cloudflare login)
@@ -73,7 +64,7 @@ claude plugin test .
 - `tools/paper.mjs`, `tools/scenes3.mjs`: draw the plates for the corkboard, the notebook and the two Y2K nights. `tools/pixelize.py` turned the pixel art into the color blocks in `tools/pixel/`.
 - `tools/live/plates.mjs`: the drawings five scenes are painted over. The shader reads its cards, notes and pixels from there, so where things stand in the drawing and in `scene.ts` must agree.
 - `tools/live/trace.mjs`: turns a painting into flat SVG shapes within the app's character limit; Station 07's (`tools/live/art/`) was made with an image model and traced with it.
-- `tools/live/stage.mjs`: each scene's palette and what is staged for its still and its GIF.
+- `tools/live/stage.mjs`: each scene's palette and what is staged for its still.
 - `tools/live/compile.mjs`, `tools/live/player.js`: compile a scene to WebGL2 and play it in a browser. They cover the part of the language these scenes use; `validate` is the judge of what the app accepts.
 - `hooks/live/sounds.ts`: the sounds, as numbers.
 

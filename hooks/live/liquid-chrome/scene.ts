@@ -1,6 +1,6 @@
 // Liquid Chrome. Two bodies of mirror-bright ferrofluid and the drops around them, in the icy light of a 2000 album cover.
 //
-// "drops" is the physics: forty bodies pulled home, pushed apart, stirred round, and drawn to the pointer, which is a magnet.
+// "drops" is the physics: thirty bodies pulled home, pushed apart, stirred round, and drawn to the pointer, which is a magnet.
 // "field" adds each one up as a smooth lobe that carries its own normal, so where lobes meet they run together like liquid;
 // spikes stand on the two large ones in the directions the magnet pulls. The picture turns the sum into one surface and
 // reflects a studio in it. Press and the field flips: the metal bursts, then gathers. Claude at work (`busy`) sets the spikes

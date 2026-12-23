@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds docs/live/index.html: the live scenes, playable in an ordinary browser, in one file with nothing to load.
-//   node tools/live/page.mjs        (needs `acorn`; see record.mjs for the install line)
+//   node tools/live/page.mjs        (needs `acorn`; see build.mjs for the install line)
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { MOCK_CSS, SAYS, varsOf } from './mock.mjs'
 import { PLAYER, SCENES, plateOf, programOf, root } from './stage.mjs'

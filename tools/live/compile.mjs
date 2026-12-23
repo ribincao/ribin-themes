@@ -1,9 +1,9 @@
 // Compiles a theme shader (a file written against 'claude-code/shader') to WebGL2, so a scene can be looked at in
-// an ordinary browser. The desktop app has its own compiler: this one is for previews, GIFs and the docs/live page, and
+// an ordinary browser. The desktop app has its own compiler: this one is for previews and the docs/live page, and
 // covers the part of the language my scenes use. `claude plugin validate` stays the judge of what the app accepts.
 //
 // It runs the module as a partial evaluator: numbers, lists, records and functions are folded or inlined away, and
-// whatever depends on the frame or the pixel comes out as GLSL. Needs `acorn` (see record.mjs for the install line).
+// whatever depends on the frame or the pixel comes out as GLSL. Needs `acorn` (see build.mjs for the install line).
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 
