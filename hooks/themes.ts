@@ -50,6 +50,7 @@ export type LiveScene =
   | 'soap-bubble'
   | 'station-07'
   | 'liquid-chrome'
+  | 'stained-glass'
   | 'corkboard'
   | 'notebook'
   | 'y2k-riverside'

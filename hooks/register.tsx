@@ -30,11 +30,11 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
-  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome',
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome', 'stained-glass': 'Glass',
   corkboard: 'Corkboard', notebook: 'Notebook', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
 // The picker's keys, in the order of LIVE_THEMES. `0` is off.
-const PICKER_KEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', '1', '2', '3', '4', '5']
+const PICKER_KEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', '1', '2', '3', '4', '5', '6']
 const SHOW_MS = 7000
 // The desktop app starts a moving picture about two and a half seconds after a shader leaves the window, so a show over
 // a theme with a shader runs that much longer, or its last bursts are cut. Where its shader was not playing, the show

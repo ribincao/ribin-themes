@@ -254,3 +254,22 @@ export const LIQUID_CHROME_SOUND: Sound = {
     error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['E3'], glide: -9, attack: 0.004, release: 0.45, gain: 0.36 }] },
   },
 }
+
+/** A stone hall: its air, a pipe held very low, and glass that rings now and then. */
+export const STAINED_GLASS_SOUND: Sound = {
+  ambience: {
+    reverb: 0.6,
+    layers: [
+      { wave: 'brown', drone: true, gain: 0.18, filter: { type: 'lowpass', hz: 200 }, tremolo: { hz: 0.0625, depth: 0.3 } },
+      { wave: 'triangle', notes: ['D3', 'A3'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 520 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'sine', notes: ['D5', 'F#5', 'A5', 'B5', 'D6'], scatter: 0.04, attack: 0.01, release: 1.2, gain: 0.045 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['D5', 'E5', 'F#5', 'A5', 'B5'], attack: 0.003, release: 0.5, gain: 0.2 }, { wave: 'triangle', notes: ['D6', 'E6', 'F#6', 'A6', 'B6'], attack: 0.002, release: 0.12, gain: 0.06 }] },
+    send: { reverb: 0.4, layers: [{ wave: 'sine', notes: ['A4', 'D5'], step: 0.09, attack: 0.008, release: 0.3, gain: 0.2 }] },
+    done: { reverb: 0.6, layers: [{ wave: 'sine', notes: ['D4', 'F#4', 'A4'], step: 0.16, attack: 0.02, release: 1.1, gain: 0.18 }] },
+    ask: { reverb: 0.35, layers: [{ wave: 'triangle', notes: ['A3', 0, 'D4'], step: 0.13, attack: 0.012, release: 0.24, gain: 0.32, filter: { type: 'lowpass', hz: 1300 } }] },
+    error: { reverb: 0.45, layers: [{ wave: 'triangle', notes: ['D3'], glide: -3, attack: 0.01, release: 0.8, gain: 0.32, filter: { type: 'lowpass', hz: 620 } }] },
+  },
+}

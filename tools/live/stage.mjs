@@ -61,6 +61,12 @@ export const SCENES = [
     gray: { 'surface-0': '#e3e8f4', 'surface-1': '#eef2fb', 'surface-2': '#f8faff', 'surface-3': '#f8faff', 'text-primary': '#1c2030', 'text-secondary': '#42485c', 'text-muted': '#5a6076' },
   },
   {
+    id: 'stained-glass', title: 'Stained Glass', window: 'light', glass: { blur: 2, tint: '#f3ede1', opacity: 0.42 },
+    still: { until: 8, ev: [[0, 'set', 'turns', 9], [0, 'set', 'busy', 1]] },
+    roles: { accent: '#2c4fa8', danger: '#a82a34', success: '#2f7350', warning: '#8f640f', pro: '#6a4a94' },
+    gray: { 'surface-0': '#e9e2d4', 'surface-1': '#f1ebdf', 'surface-2': '#f8f4ea', 'surface-3': '#f8f4ea', 'text-primary': '#221f1c', 'text-secondary': '#49433c', 'text-muted': '#625a50' },
+  },
+  {
     id: 'corkboard', title: 'Corkboard', window: 'light', hasPlate: true, glass: { blur: 2, tint: '#f3ecdc', opacity: 0.3 },
     still: { until: 4, ev: [[0, 'set', 'turns', 15]] },
     roles: { accent: '#a94a2f', danger: '#b02f2a', success: '#3f7551', warning: '#8f640f', pro: '#3f5c9a' },
