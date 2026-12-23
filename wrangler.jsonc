@@ -1,0 +1,13 @@
+{
+  // themes.caolibin.com: the playable page. Assets-only Worker: only docs/live/ is served.
+  // Build with `node tools/live/page.mjs`, then deploy from this directory: `npx wrangler deploy`.
+  "name": "ribin-themes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./docs/live"
+  },
+  // wrangler creates the DNS record for this hostname itself (caolibin.com zone).
+  "routes": [
+    { "pattern": "themes.caolibin.com", "custom_domain": true }
+  ]
+}

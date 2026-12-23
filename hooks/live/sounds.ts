@@ -235,3 +235,22 @@ export const STATION_07_SOUND: Sound = {
     error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['D3', 'G#2'], step: 0.14, attack: 0.006, release: 0.35, gain: 0.34 }] },
   },
 }
+
+/** A soft synth pad out of a 2000 media player, with a slow shine over it; cues that slide like liquid. */
+export const LIQUID_CHROME_SOUND: Sound = {
+  ambience: {
+    reverb: 0.5,
+    layers: [
+      { wave: 'triangle', notes: ['E2', 'B2', 'F#3'], drone: true, gain: 0.1, filter: { type: 'lowpass', hz: 420 }, tremolo: { hz: 0.125, depth: 0.4 } },
+      { wave: 'pink', drone: true, gain: 0.06, filter: { type: 'bandpass', hz: 1900, to: 3100 }, tremolo: { hz: 0.0625, depth: 0.6 } },
+      { wave: 'sine', notes: ['B4', 'E5', 'F#5', 'G#5'], scatter: 0.06, glide: 2, attack: 0.08, release: 1.2, gain: 0.05 },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.25, layers: [{ wave: 'sine', notes: [260, 310, 370], glide: 12, attack: 0.004, release: 0.13, gain: 0.34 }] },
+    send: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['E4', 'B4'], step: 0.07, glide: 5, attack: 0.006, release: 0.18, gain: 0.24 }] },
+    done: { reverb: 0.5, layers: [{ wave: 'sine', notes: ['E5', 'B4', 'G#4', 'E4'], step: 0.09, glide: -2, attack: 0.006, release: 0.7, gain: 0.2 }] },
+    ask: { reverb: 0.3, layers: [{ wave: 'sine', notes: ['B4', 0, 'E5'], step: 0.11, glide: 2, attack: 0.006, release: 0.28, gain: 0.3 }] },
+    error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['E3'], glide: -9, attack: 0.004, release: 0.45, gain: 0.36 }] },
+  },
+}

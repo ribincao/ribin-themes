@@ -1,0 +1,8 @@
+# Security headers for every response served from this site's static files.
+# No site here is meant to be framed by another site, and all are HTTPS only.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000

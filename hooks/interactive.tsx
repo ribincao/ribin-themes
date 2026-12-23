@@ -61,6 +61,8 @@ export function overShader(
       return <Shader module="./live/soap-bubble/scene.ts" values={values}>{still}</Shader>
     case 'station-07':
       return <Shader module="./live/station-07/scene.ts" values={values}>{still}</Shader>
+    case 'liquid-chrome':
+      return <Shader module="./live/liquid-chrome/scene.ts" values={values}>{still}</Shader>
     case 'corkboard':
       return <Shader module="./live/corkboard/scene.ts" values={values}>{still}</Shader>
     case 'notebook':

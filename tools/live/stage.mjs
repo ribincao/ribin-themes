@@ -62,6 +62,13 @@ export const SCENES = [
     gray: { 'surface-0': '#e9dbc5', 'surface-1': '#f1e4d0', 'surface-2': '#f8eedd', 'surface-3': '#f8eedd', 'text-primary': '#2a1f18', 'text-secondary': '#514237', 'text-muted': '#69594a' },
   },
   {
+    id: 'liquid-chrome', title: 'Liquid Chrome', window: 'light', hasPlate: true, glass: { blur: 3, tint: '#eef2fb', opacity: 0.42 },
+    still: { until: 3, ev: [] },
+    film: { lead: 3, ev: [[3.3, 'move', 0.6, 0.9], [3.4, 'glide', 0.75, 0.72, 0.6], [4.3, 'glide', 0.78, 0.42, 0.8], [5.4, 'press', 0.84, 0.55], [5.6, 'leave'], [6.6, 'set', 'busy', 1], [7.6, 'set', 'turns', 1]] },
+    roles: { accent: '#4a5fc4', danger: '#b52e4c', success: '#2f7560', warning: '#8a6312', pro: '#8a4bb0' },
+    gray: { 'surface-0': '#e3e8f4', 'surface-1': '#eef2fb', 'surface-2': '#f8faff', 'surface-3': '#f8faff', 'text-primary': '#1c2030', 'text-secondary': '#42485c', 'text-muted': '#5a6076' },
+  },
+  {
     id: 'corkboard', title: 'Corkboard', window: 'light', hasPlate: true, glass: { blur: 2, tint: '#f3ecdc', opacity: 0.3 },
     still: { until: 4, ev: [[0, 'set', 'turns', 15]] },
     film: { lead: 3, ev: [[0, 'set', 'turns', 5], [3.3, 'move', 0.76, 0.75], [3.4, 'glide', 0.95, 0.62, 0.5], [4, 'glide', 0.78, 0.45, 0.5], [4.6, 'glide', 0.95, 0.3, 0.6], [5.6, 'press', 0.92, 0.42], [6, 'set', 'busy', 1], [7.6, 'set', 'turns', 7]] },

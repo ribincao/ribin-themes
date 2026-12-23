@@ -10,6 +10,7 @@ import { still as skyLanternsStill } from './sky-lanterns/still'
 import { still as zenGardenStill } from './zen-garden/still'
 import { still as soapBubbleStill } from './soap-bubble/still'
 import { still as station07Still } from './station-07/still'
+import { still as liquidChromeStill } from './liquid-chrome/still'
 import { still as corkboardStill } from './corkboard/still'
 import { still as notebookStill } from './notebook/still'
 import { still as y2kRiversideStill } from './y2k-riverside/still'
@@ -20,6 +21,7 @@ import {
   CORKBOARD_SOUND,
   EVENT_HORIZON_SOUND,
   INK_MOUNTAINS_SOUND,
+  LIQUID_CHROME_SOUND,
   NOTEBOOK_SOUND,
   RAIN_ON_GLASS_SOUND,
   SKY_LANTERNS_SOUND,
@@ -114,6 +116,18 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'light',
     sound: STATION_07_SOUND,
     colors: LIVE_COLORS['station-07'],
+  },
+  {
+    id: 'liquid-chrome',
+    title: 'Liquid Chrome',
+    blurb: 'Mirror-bright ferrofluid from a 2000 album cover. The pointer is a magnet; press to burst it.',
+    window: 'light',
+    glass: { blur: 3, tint: '#eef2fb', opacity: 0.42 },
+    scene: liquidChromeStill,
+    shader: 'liquid-chrome',
+    ground: 'light',
+    sound: LIQUID_CHROME_SOUND,
+    colors: LIVE_COLORS['liquid-chrome'],
   },
   {
     id: 'corkboard',

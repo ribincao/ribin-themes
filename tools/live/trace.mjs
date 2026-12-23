@@ -1,11 +1,12 @@
 // Turns a painting into flat SVG shapes (the app refuses an embedded picture), as close to it as the characters allow.
 //
-//   node tools/live/trace.mjs <in.png> <out.frag> [--chars 108000] [--colors 90] [--focus x0,y0,x1,y1,weight ...]   (needs ffmpeg)
+//   node tools/live/trace.mjs <in.png> <out.frag> [--chars 108000] [--colors 90] [--largest 1] [--focus x0,y0,x1,y1,weight ...]   (needs ffmpeg)
 //
 // Starts with every pixel of a 560 x 350 grid as a shape of its own, and joins the two neighbors that cost the least, over and
 // over, until the outlines fit. A join costs the error it adds for each step of outline it saves, so flat places give way
 // first; a focus box (0 to 1, y down) makes its error count for more. Neighbors share their simplified outline, so no gaps
 // show. The fragment is drawn in the 1600 x 1000 scene.
+// --largest leaves out shapes over that share of the picture, for a smooth background drawn under the fragment by hand.
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 
@@ -17,6 +18,7 @@ if (!src || !out) {
 const flag = (name, or) => (rest.includes(name) ? Number(rest[rest.indexOf(name) + 1]) : or)
 const CHARS = flag('--chars', 108000)
 const COLORS = flag('--colors', 90)
+const LARGEST = flag('--largest', 1)
 const FOCUS = rest.flatMap((a, i) => (a === '--focus' ? [rest[i + 1].split(',').map(Number)] : []))
 const W = 560
 const H = 350
@@ -127,7 +129,9 @@ const draw = () => {
     if (line.length > 2) (loops.get(me) ?? loops.set(me, []).get(me)).push(line)
   }
   // The colors: k-means over the shapes, by their size.
-  const list = [...loops.keys()].map(k => ({ k, c: [0, 1, 2].map(l => sum[l][k] / mass[k]), w: Math.sqrt(mass[k]) }))
+  const area = new Map()
+  for (const k of label) area.set(k, (area.get(k) ?? 0) + 1)
+  const list = [...loops.keys()].filter(k => area.get(k) <= LARGEST * N).map(k => ({ k, c: [0, 1, 2].map(l => sum[l][k] / mass[k]), w: Math.sqrt(mass[k]) }))
   const gap = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2
   const set = [list.reduce((a, b) => (b.w > a.w ? b : a)).c]
   while (set.length < COLORS) set.push(list.reduce((a, b) => { const s = b.w * Math.min(...set.map(c => gap(c, b.c))); return s > a[0] ? [s, b.c] : a }, [-1, null])[1])

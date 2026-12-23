@@ -31,10 +31,10 @@ const FIREWORKS_COMMAND = 'fireworks'
 const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
-  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07',
+  'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome',
   'retro-desktop': 'XP Rain', 'retro-desktop-night': 'XP Snow', 'digital-rain': 'Code Rain', 'ascii-rain-window': 'Window', 'ascii-lighthouse': 'Lighthouse', corkboard: 'Corkboard', notebook: 'Notebook', 'black-hole': 'Black Hole', 'taipei-101': 'Taipei 101', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
-// The picker's lower two rows, in the order they have always had: some are live scenes now, and each keeps its key.
+// The picker's last twelve, in the order they have always had: some are live scenes now, and each keeps its key.
 const TWELVE = [
   'retro-desktop', 'retro-desktop-night', 'digital-rain', 'ascii-rain-window', 'ascii-lighthouse', 'corkboard',
   'notebook', 'black-hole', 'taipei-101', 'y2k-riverside', 'aurora', 'y2k-autumn',
@@ -1290,18 +1290,18 @@ export const register: Register = on => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const now = await read($, choice)
 
-    // ribin-themes: the /my-themes picker, rows of up to seven equal tiles: a thumbnail and a short button each.
+    // ribin-themes: the /my-themes picker, rows of seven equal tiles: a thumbnail and a short button each.
     if (now.gallery === true && (e.surface === 'desktop' || e.surface === 'mobile')) {
       const { Box, Text, Button, Svg } = $.ui.resolve(e)
       const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'q', 'w', 'e']
       // The live scenes first, under keys of their own: the twelve keep the keys they had.
-      const liveKeys = ['a', 's', 'd', 'f', 'g', 'h', 'j']
+      const liveKeys = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k']
       const twelve = TWELVE.map(themeOf).filter(theme => theme !== undefined)
-      const rows = [
-        LIVE_THEMES.filter(theme => !TWELVE.includes(theme.id)).map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
-        twelve.slice(0, 7).map((theme, i) => ({ theme, hotkey: keys[i] })),
-        twelve.slice(7).map((theme, i) => ({ theme, hotkey: keys[7 + i] })),
+      const tiles = [
+        ...LIVE_THEMES.filter(theme => !TWELVE.includes(theme.id)).map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
+        ...twelve.map((theme, i) => ({ theme, hotkey: keys[i] })),
       ]
+      const rows = [tiles.slice(0, 7), tiles.slice(7, 14), tiles.slice(14)]
 
       return (
         <Box flexDirection="column" borderStyle="round" paddingX={1} gap="xs">

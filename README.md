@@ -1,19 +1,22 @@
 # ribin-themes
 
-Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 19 of my own and a `/my-themes` picker for them.
+Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 20 of my own and a `/my-themes` picker for them.
+
+**[Play the live ones in your browser: themes.caolibin.com](https://themes.caolibin.com)**
 
 ## Live scenes
 
-Twelve of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing.
+Thirteen of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing. Click one to play it.
 
 | | |
 |---|---|
-| **Event Horizon**<br>![Event Horizon](docs/gifs/event-horizon.gif) | **Rain on Glass**<br>![Rain on Glass](docs/gifs/rain-on-glass.gif) |
-| **Ink Mountains**<br>![Ink Mountains](docs/gifs/ink-mountains.gif) | **Sky Lanterns**<br>![Sky Lanterns](docs/gifs/sky-lanterns.gif) |
-| **Zen Garden**<br>![Zen Garden](docs/gifs/zen-garden.gif) | **Soap Bubble**<br>![Soap Bubble](docs/gifs/soap-bubble.gif) |
-| **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) | **Notebook**<br>![Notebook](docs/gifs/notebook.gif) |
-| **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) | **Aurora**<br>![Aurora](docs/gifs/aurora.gif) |
-| **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) | **Station 07**<br>![Station 07](docs/gifs/station-07.gif) |
+| **Event Horizon**<br>[![Event Horizon](docs/gifs/event-horizon.gif)](https://themes.caolibin.com/#event-horizon) | **Rain on Glass**<br>[![Rain on Glass](docs/gifs/rain-on-glass.gif)](https://themes.caolibin.com/#rain-on-glass) |
+| **Ink Mountains**<br>[![Ink Mountains](docs/gifs/ink-mountains.gif)](https://themes.caolibin.com/#ink-mountains) | **Sky Lanterns**<br>[![Sky Lanterns](docs/gifs/sky-lanterns.gif)](https://themes.caolibin.com/#sky-lanterns) |
+| **Zen Garden**<br>[![Zen Garden](docs/gifs/zen-garden.gif)](https://themes.caolibin.com/#zen-garden) | **Soap Bubble**<br>[![Soap Bubble](docs/gifs/soap-bubble.gif)](https://themes.caolibin.com/#soap-bubble) |
+| **Corkboard**<br>[![Corkboard](docs/gifs/corkboard.gif)](https://themes.caolibin.com/#corkboard) | **Notebook**<br>[![Notebook](docs/gifs/notebook.gif)](https://themes.caolibin.com/#notebook) |
+| **Y2K Riverside Night**<br>[![Y2K Riverside Night](docs/gifs/y2k-riverside.gif)](https://themes.caolibin.com/#y2k-riverside) | **Aurora**<br>[![Aurora](docs/gifs/aurora.gif)](https://themes.caolibin.com/#aurora) |
+| **Y2K Autumn Night**<br>[![Y2K Autumn Night](docs/gifs/y2k-autumn.gif)](https://themes.caolibin.com/#y2k-autumn) | **Station 07**<br>[![Station 07](docs/gifs/station-07.gif)](https://themes.caolibin.com/#station-07) |
+| **Liquid Chrome**<br>[![Liquid Chrome](docs/gifs/liquid-chrome.gif)](https://themes.caolibin.com/#liquid-chrome) | |
 
 | Scene | Your pointer | Claude works | A turn finishes | Claude waits on you |
 |---|---|---|---|---|
@@ -24,13 +27,14 @@ Twelve of mine are programs for the GPU. They answer the pointer, and they follo
 | **Zen Garden**: a dry garden in low sun, for light windows | Rakes the sand; a press sets rings in it | A rake smooths the garden again | A maple leaf falls | The candle breathes |
 | **Soap Bubble**: thin film, with real interference colors | Stirs the film; a press blows a bubble | The film runs faster | Three bubbles go up in a string | Its light breathes |
 | **Station 07**: a wet oil painting of a courtyard under a spaceport, for light windows | A lamp across the thick paint; drag for a palette knife that scrapes it to the drawing | Evening falls, the station lights up, more ships fly | A ship docks | The mast lamps breathe |
+| **Liquid Chrome**: ferrofluid off a 2000 album cover, for light windows | A magnet: the metal leans to it and grows spikes; a press bursts it | A swell of spikes, and the drops circle | A drop falls in and rings the body | It breathes, pink at the rim |
 | **Corkboard**: paper on pins, for light windows | Fans the cards; a press knocks the board | A draft lifts the cards | One more bulb lights, up to fifteen | Today's note glows |
 | **Notebook**: a page by a window, for light windows | Draws in pencil; press and drag for ink | The pencil writes in the margin | A stroke joins the count (正 is five) and the paper plane flies | The pink note lifts and glows |
 | **Y2K Riverside Night**: a pixel city that runs, for dark windows | A sparkler above, ripples below; a press in the sky fires a rocket | Cars fill the road | Three rockets | The lamps on the bank breathe |
 | **Aurora**: curtains of light over a lake | Draws the curtains aside; a press sends a burst along them, or rings over the lake | The storm builds | A wave crosses, and a star falls | The light turns violet |
 | **Y2K Autumn Night**: a pixel terrace in the wind | A lantern and a wind; a press throws leaves up | More wind, a bigger fire indoors | A gust and a falling star | The light in the house breathes |
 
-Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. Play them in a browser: clone the repo and open `docs/live/index.html`, one file that loads nothing and works offline.
+Each also brings its own quiet sound (off until you turn it on with the speaker in the title bar) and its own app colors. Play them at [themes.caolibin.com](https://themes.caolibin.com), or clone the repo and open `docs/live/index.html`: one file that loads nothing and works offline.
 
 Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for Station 07, the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
 
@@ -56,7 +60,7 @@ In Claude Code:
 
 Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is installed, turn it off first: both register `/custom-theme`.
 
-- `/my-themes` opens a card with thumbnails of my 19 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h`, `j` for the first row; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
+- `/my-themes` opens a card with thumbnails of my 20 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h`, `j`, `k` for the first eight; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
 - `/custom-theme` shows every theme, Anthropic's and mine. Anthropic's own Aurora is `aurora-ridge` here, so that `aurora` is mine.
 - Themes draw in the desktop and mobile apps, not in the terminal.
 
@@ -83,6 +87,8 @@ npm i --prefix /tmp/rec playwright-core acorn && ln -s /tmp/rec/node_modules nod
 node tools/live/build.mjs [id ...]     # stills, thumbnails, app colors, preview/<id>.svg
 node tools/live/record.mjs [id ...]    # docs/gifs/<id>.gif (a few minutes)
 node tools/live/page.mjs               # docs/live/index.html
+node tools/live/card.mjs               # docs/live/card.jpg, the picture shared links show
+npx wrangler deploy                    # themes.caolibin.com (only docs/live/ is served; needs my Cloudflare login)
 claude plugin validate .               # what each shader costs, and whether the app takes it
 claude plugin test .
 ```
@@ -102,6 +108,10 @@ What to know before changing one:
 - No animals or people drawn in shader code: they look bad.
 
 Every scene must stay under 131,072 characters (the app's limit for one SVG), and every SVG `id` needs a hyphen.
+
+## Who pays
+
+Hobby: no buyer.
 
 ## License
 
