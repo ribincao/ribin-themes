@@ -3,7 +3,6 @@ import { expect, test } from 'claude-code/testing'
 
 import { LIVE_THEMES } from './live'
 import { LIVE_THUMBS } from './live/thumbs'
-import { MY_THEMES } from './mine'
 import { THEMES, sceneOf } from './themes'
 
 type On = (event: string, hook: (...args: any[]) => unknown) => void
@@ -96,13 +95,13 @@ test('the scene follows a turn: busy, asking, done, and a stopped or a subagent 
   await ui.unmount()
 })
 
-test('the picker shows all twenty, and a press applies one', async ($, on) => {
+test('the picker shows all thirteen, and a press applies one', async ($, on) => {
   const { sets } = engine(on)
   await $.session.start({ cwd: '/p', surface: 'desktop', isInteractive: true })
   await $.command.run({ command: 'my-themes', args: '' } as any)
   const ui = await $.ui.mount({ plugin: 'ribin-themes', component: 'AbovePrompt', requestId: 'a', surface: 'desktop', props: {} } as any)
 
-  for (const theme of [...LIVE_THEMES, ...MY_THEMES]) {
+  for (const theme of LIVE_THEMES) {
     expect((await ui.find({ key: `tile-btn-${theme.id}` })) !== undefined).toBe(true)
   }
   await ui.press({ key: 'tile-btn-rain-on-glass' })

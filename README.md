@@ -1,22 +1,24 @@
 # ribin-themes
 
-Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 20 of my own and a `/my-themes` picker for them.
+Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 13 of my own and a `/my-themes` picker for them.
 
-**[Play the live ones in your browser: themes.caolibin.com](https://themes.caolibin.com)**
+### [▶ Try my 13 themes in your browser](https://themes.caolibin.com)
 
-## Live scenes
+Nothing to install: move the pointer, press, and give the mock Claude some work.
 
-Thirteen of mine are programs for the GPU. They answer the pointer, and they follow what Claude is doing. Click one to play it.
+## My themes
+
+Each one is a program for the GPU. It answers the pointer, and it follows what Claude is doing.
 
 | | |
 |---|---|
-| **Event Horizon**<br>[![Event Horizon](docs/gifs/event-horizon.gif)](https://themes.caolibin.com/#event-horizon) | **Rain on Glass**<br>[![Rain on Glass](docs/gifs/rain-on-glass.gif)](https://themes.caolibin.com/#rain-on-glass) |
-| **Ink Mountains**<br>[![Ink Mountains](docs/gifs/ink-mountains.gif)](https://themes.caolibin.com/#ink-mountains) | **Sky Lanterns**<br>[![Sky Lanterns](docs/gifs/sky-lanterns.gif)](https://themes.caolibin.com/#sky-lanterns) |
-| **Zen Garden**<br>[![Zen Garden](docs/gifs/zen-garden.gif)](https://themes.caolibin.com/#zen-garden) | **Soap Bubble**<br>[![Soap Bubble](docs/gifs/soap-bubble.gif)](https://themes.caolibin.com/#soap-bubble) |
-| **Corkboard**<br>[![Corkboard](docs/gifs/corkboard.gif)](https://themes.caolibin.com/#corkboard) | **Notebook**<br>[![Notebook](docs/gifs/notebook.gif)](https://themes.caolibin.com/#notebook) |
-| **Y2K Riverside Night**<br>[![Y2K Riverside Night](docs/gifs/y2k-riverside.gif)](https://themes.caolibin.com/#y2k-riverside) | **Aurora**<br>[![Aurora](docs/gifs/aurora.gif)](https://themes.caolibin.com/#aurora) |
-| **Y2K Autumn Night**<br>[![Y2K Autumn Night](docs/gifs/y2k-autumn.gif)](https://themes.caolibin.com/#y2k-autumn) | **Station 07**<br>[![Station 07](docs/gifs/station-07.gif)](https://themes.caolibin.com/#station-07) |
-| **Liquid Chrome**<br>[![Liquid Chrome](docs/gifs/liquid-chrome.gif)](https://themes.caolibin.com/#liquid-chrome) | |
+| **Event Horizon**<br>![Event Horizon](docs/gifs/event-horizon.gif) | **Rain on Glass**<br>![Rain on Glass](docs/gifs/rain-on-glass.gif) |
+| **Ink Mountains**<br>![Ink Mountains](docs/gifs/ink-mountains.gif) | **Sky Lanterns**<br>![Sky Lanterns](docs/gifs/sky-lanterns.gif) |
+| **Zen Garden**<br>![Zen Garden](docs/gifs/zen-garden.gif) | **Soap Bubble**<br>![Soap Bubble](docs/gifs/soap-bubble.gif) |
+| **Corkboard**<br>![Corkboard](docs/gifs/corkboard.gif) | **Notebook**<br>![Notebook](docs/gifs/notebook.gif) |
+| **Y2K Riverside Night**<br>![Y2K Riverside Night](docs/gifs/y2k-riverside.gif) | **Aurora**<br>![Aurora](docs/gifs/aurora.gif) |
+| **Y2K Autumn Night**<br>![Y2K Autumn Night](docs/gifs/y2k-autumn.gif) | **Station 07**<br>![Station 07](docs/gifs/station-07.gif) |
+| **Liquid Chrome**<br>![Liquid Chrome](docs/gifs/liquid-chrome.gif) | |
 
 | Scene | Your pointer | Claude works | A turn finishes | Claude waits on you |
 |---|---|---|---|---|
@@ -38,17 +40,6 @@ Each also brings its own quiet sound (off until you turn it on with the speaker 
 
 Where a shader does not play (reduced motion, an older app, a GPU too weak), a still picture shows instead: traced from the scene, or, for Station 07, the corkboard, the notebook and the pixel nights, the drawing the scene is painted over.
 
-## The other seven
-
-| | |
-|---|---|
-| **Retro Desktop, Rain**<br>![Retro Desktop, Rain](docs/gifs/retro-desktop.gif) | **Retro Desktop, Snow Night**<br>![Retro Desktop, Snow Night](docs/gifs/retro-desktop-night.gif) |
-| **Digital Rain**<br>![Digital Rain](docs/gifs/digital-rain.gif) | **Rainy Window (ASCII)**<br>![Rainy Window (ASCII)](docs/gifs/ascii-rain-window.gif) |
-| **Lighthouse (ASCII)**<br>![Lighthouse (ASCII)](docs/gifs/ascii-lighthouse.gif) | **Black Hole**<br>![Black Hole](docs/gifs/black-hole.gif) |
-| **Taipei 101 Fireworks**<br>![Taipei 101 Fireworks](docs/gifs/taipei-101.gif) | |
-
-The cat in some of them is my cat, C++.
-
 ## Install
 
 In Claude Code:
@@ -60,27 +51,13 @@ In Claude Code:
 
 Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is installed, turn it off first: both register `/custom-theme`.
 
-- `/my-themes` opens a card with thumbnails of my 20 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h`, `j`, `k` for the first eight; `1`–`9`, `q`, `w`, `e` for the rest); `0` turns the theme off.
+- `/my-themes` opens a card with thumbnails of my 13 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h`, `j`, `k` for the first eight, `1`–`5` for the rest); `0` turns the theme off.
 - `/custom-theme` shows every theme, Anthropic's and mine. Anthropic's own Aurora is `aurora-ridge` here, so that `aurora` is mine.
 - Themes draw in the desktop and mobile apps, not in the terminal.
 
 ## Build my themes yourself
 
-My scenes are generated, not hand-written. From this folder:
-
-```bash
-node tools/build-mine.mjs        # writes hooks/mine/ and preview/
-python3 tools/build-thumbs.py    # writes hooks/mine/thumbs.ts (needs Google Chrome and Pillow)
-claude plugin validate .
-```
-
-- `tools/build-mine.mjs`: the list of my themes (titles, glass, colours), plus the digital rain and black hole scenes.
-- `tools/ascii.mjs`, `tools/scenes2.mjs`: the other scenes. `tools/paper.mjs` and `tools/scenes3.mjs` draw the plates for four live scenes.
-- `tools/pixelize.py`: turns a pixel-art PNG into SVG colour blocks (`tools/pixel/`); the Y2K plates are built from those.
-- `preview/<id>.svg`: each scene on its own; open one in a browser to see it move.
-- `tools/record-gifs.mjs`: records `docs/gifs/<id>.gif` for these seven, each scene behind a mock chat window (needs Chrome, ffmpeg and `playwright-core`; see the top of the file).
-
-The live scenes are written by hand, in `hooks/live/<id>/scene.ts`, against Claude Code's shader language. Everything beside them is built (needs Google Chrome; the GIFs need ffmpeg):
+The scenes are written by hand, in `hooks/live/<id>/scene.ts`, against Claude Code's shader language. Everything beside them is built (needs Google Chrome; the GIFs need ffmpeg):
 
 ```bash
 npm i --prefix /tmp/rec playwright-core acorn && ln -s /tmp/rec/node_modules node_modules
@@ -93,6 +70,7 @@ claude plugin validate .               # what each shader costs, and whether the
 claude plugin test .
 ```
 
+- `tools/paper.mjs`, `tools/scenes3.mjs`: draw the plates for the corkboard, the notebook and the two Y2K nights. `tools/pixelize.py` turned the pixel art into the color blocks in `tools/pixel/`.
 - `tools/live/plates.mjs`: the drawings five scenes are painted over. The shader reads its cards, notes and pixels from there, so where things stand in the drawing and in `scene.ts` must agree.
 - `tools/live/trace.mjs`: turns a painting into flat SVG shapes within the app's character limit; Station 07's (`tools/live/art/`) was made with an image model and traced with it.
 - `tools/live/stage.mjs`: each scene's palette and what is staged for its still and its GIF.

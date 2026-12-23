@@ -26,7 +26,6 @@ import { starChartSvg } from './scenes/star-chart/still'
 import { FALLING_SAND_SOUND, KOI_POND_SOUND } from './sounds'
 import type { Sound } from './sounds'
 import { LIVE_THEMES } from './live'
-import { MY_THEMES } from './mine'
 
 /** The scenes a shader plays over. Each name is a folder under ./scenes, which holds the shader and its still. */
 export type ShaderScene =
@@ -427,8 +426,6 @@ export const THEMES: readonly Theme[] = [
   },
   // ribin-themes: my live scenes (hooks/live).
   ...LIVE_THEMES,
-  // ribin-themes: my own themes (hooks/mine, built by tools/build-mine.mjs).
-  ...MY_THEMES,
 ]
 
 const built = new Map<string, string>()

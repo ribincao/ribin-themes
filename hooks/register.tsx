@@ -19,7 +19,6 @@ import type { Theme } from './themes'
 import type { Pulse, ThemeChoice } from '../types'
 import { LIVE_THEMES } from './live'
 import { LIVE_THUMBS } from './live/thumbs'
-import { THUMBS } from './mine/thumbs'
 
 const PLUGIN = 'ribin-themes'
 const CARD = 'theme-card'
@@ -32,13 +31,10 @@ const GALLERY_COMMAND = 'my-themes'
 // Short labels for the picker's tiles, so each button fits under its 128-wide thumbnail.
 const SHORT_NAMES: Record<string, string> = {
   'event-horizon': 'Horizon', 'rain-on-glass': 'Rain', 'ink-mountains': 'Ink', 'sky-lanterns': 'Lanterns', 'zen-garden': 'Zen', 'soap-bubble': 'Bubble', 'station-07': 'Station 07', 'liquid-chrome': 'Chrome',
-  'retro-desktop': 'XP Rain', 'retro-desktop-night': 'XP Snow', 'digital-rain': 'Code Rain', 'ascii-rain-window': 'Window', 'ascii-lighthouse': 'Lighthouse', corkboard: 'Corkboard', notebook: 'Notebook', 'black-hole': 'Black Hole', 'taipei-101': 'Taipei 101', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
+  corkboard: 'Corkboard', notebook: 'Notebook', 'y2k-riverside': 'Riverside', aurora: 'Aurora', 'y2k-autumn': 'Autumn',
 }
-// The picker's last twelve, in the order they have always had: some are live scenes now, and each keeps its key.
-const TWELVE = [
-  'retro-desktop', 'retro-desktop-night', 'digital-rain', 'ascii-rain-window', 'ascii-lighthouse', 'corkboard',
-  'notebook', 'black-hole', 'taipei-101', 'y2k-riverside', 'aurora', 'y2k-autumn',
-]
+// The picker's keys, in the order of LIVE_THEMES. `0` is off.
+const PICKER_KEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', '1', '2', '3', '4', '5']
 const SHOW_MS = 7000
 // The desktop app starts a moving picture about two and a half seconds after a shader leaves the window, so a show over
 // a theme with a shader runs that much longer, or its last bursts are cut. Where its shader was not playing, the show
@@ -1293,15 +1289,8 @@ export const register: Register = on => {
     // ribin-themes: the /my-themes picker, rows of seven equal tiles: a thumbnail and a short button each.
     if (now.gallery === true && (e.surface === 'desktop' || e.surface === 'mobile')) {
       const { Box, Text, Button, Svg } = $.ui.resolve(e)
-      const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'q', 'w', 'e']
-      // The live scenes first, under keys of their own: the twelve keep the keys they had.
-      const liveKeys = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k']
-      const twelve = TWELVE.map(themeOf).filter(theme => theme !== undefined)
-      const tiles = [
-        ...LIVE_THEMES.filter(theme => !TWELVE.includes(theme.id)).map((theme, i) => ({ theme, hotkey: liveKeys[i] })),
-        ...twelve.map((theme, i) => ({ theme, hotkey: keys[i] })),
-      ]
-      const rows = [tiles.slice(0, 7), tiles.slice(7, 14), tiles.slice(14)]
+      const tiles = LIVE_THEMES.map((theme, i) => ({ theme, hotkey: PICKER_KEYS[i] }))
+      const rows = [tiles.slice(0, 7), tiles.slice(7)]
 
       return (
         <Box flexDirection="column" borderStyle="round" paddingX={1} gap="xs">
@@ -1325,7 +1314,7 @@ export const register: Register = on => {
 
                 const { theme, hotkey } = tile
                 const isOn = now.applied === theme.id
-                const thumb = LIVE_THUMBS[theme.id] ?? THUMBS[theme.id]
+                const thumb = LIVE_THUMBS[theme.id]
 
                 return (
                   <Box key={`tile-${theme.id}`} flexDirection="column" alignItems="center" gap="xs" width="14%">
