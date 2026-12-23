@@ -1,10 +1,10 @@
 # ribin-themes
 
-Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 16 of my own and a `/my-themes` picker for them.
+Animated backdrops for the Claude desktop app (Code tab): the 38 scenes of Anthropic's `theme-examples` plugin, plus 18 of my own and a `/my-themes` picker for them.
 
 [![Ribin Themes: live backdrops for the Claude desktop app](docs/live/card.jpg)](https://themes.caolibin.com)
 
-### [▶ Try my 16 themes in your browser: themes.caolibin.com](https://themes.caolibin.com)
+### [▶ Try my 18 themes in your browser: themes.caolibin.com](https://themes.caolibin.com)
 
 Nothing to install: move the pointer, press, and give the mock Claude some work.
 
@@ -25,6 +25,8 @@ Each one is a program for the GPU. It answers the pointer, and it follows what C
 | **[Stained Glass](https://themes.caolibin.com/#stained-glass)**: leaded windows in a stone wall, for light windows | The sun behind the glass: its colors cross the floor the other way; a press lights the panes outward | The clouds part and beams fill the air | One more petal of the rose lights, up to fifteen | The heart of the rose breathes |
 | **[Brass Orrery](https://themes.caolibin.com/#brass-orrery)**: a planetary machine on midnight velvet, for dark windows | A candle that runs along the turned brass; a press winds the train, every pair of gears in mesh | The planets speed up | The moon on the dial comes a day nearer full, up to fifteen | The balance slows and the sun breathes |
 | **[Paper Lantern](https://themes.caolibin.com/#paper-lantern)**: a shadow box of cut paper, for dark windows | The lamp behind it: the shadows of each sheet slide over the next; a press sends up petals | The lamp turns up, and the wind brings clouds and petals | One more window lights, up to fifteen | The moon breathes |
+| **[Night Train](https://themes.caolibin.com/#night-train)**: a sleeping car on a moonlit coast, for dark windows | A hand held to the glass: the reflections go and you see out; a press blows the whistle, and steam goes by | The train puts on speed | A station passes, and the ticket gets a hole, up to fifteen | The train slows to a walk and the lamp breathes |
+| **[Living Atlas](https://themes.caolibin.com/#living-atlas)**: a surveyor's map with real heights under it, for light windows | The ground rises and its contours redraw, an island if you are out at sea; a press brings rain that runs down the slopes | The red route goes on, under passing clouds | It reaches the next place and plants a flag, up to fifteen | The ring round the next place breathes |
 | **[Corkboard](https://themes.caolibin.com/#corkboard)**: paper on pins, for light windows | Fans the cards; a press knocks the board | A draft lifts the cards | One more bulb lights, up to fifteen | Today's note glows |
 | **[Notebook](https://themes.caolibin.com/#notebook)**: a page by a window, for light windows | Draws in pencil; press and drag for ink | The pencil writes in the margin | A stroke joins the count (正 is five) and the paper plane flies | The pink note lifts and glows |
 | **[Y2K Riverside Night](https://themes.caolibin.com/#y2k-riverside)**: a pixel city that runs, for dark windows | A sparkler above, ripples below; a press in the sky fires a rocket | Cars fill the road | Three rockets | The lamps on the bank breathe |
@@ -46,7 +48,7 @@ In Claude Code:
 
 Then restart the Claude desktop app. If Anthropic's `theme-examples` plugin is installed, turn it off first: both register `/custom-theme`.
 
-- `/my-themes` opens a card with thumbnails of my 16 themes. Click one, or press its key (`a`, `s`, `d`, `f`, `g`, `h`, `j`, `k` for the first eight, `1`–`8` for the rest); `0` turns the theme off.
+- `/my-themes` opens a card with thumbnails of my 18 themes. Click one to apply it; Off clears the theme.
 - `/custom-theme` shows every theme, Anthropic's and mine. Anthropic's own Aurora is `aurora-ridge` here, so that `aurora` is mine.
 - Themes draw in the desktop and mobile apps, not in the terminal.
 

@@ -1,7 +1,7 @@
 {
   "name": "ribin-themes",
-  "version": "0.14.0-ribin.1",
-  "description": "A fork of Anthropic's theme-examples: its 38 animated backdrops plus 16 of mine: live GPU scenes that follow the pointer and Claude's own work (a black hole, rain over Taipei, ink mountains, sky lanterns, a zen garden, soap bubbles, a wet oil painting of a spaceport, liquid chrome, a corkboard, a notebook, an aurora, two Y2K pixel nights, stained glass, a brass orrery, a paper-cut shadow box), in one /custom-theme gallery, with a /my-themes thumbnail picker.",
+  "version": "0.16.0-ribin.1",
+  "description": "A fork of Anthropic's theme-examples: its 38 animated backdrops plus 18 of mine: live GPU scenes that follow the pointer and Claude's own work (a black hole, rain over Taipei, ink mountains, sky lanterns, a zen garden, soap bubbles, a wet oil painting of a spaceport, liquid chrome, a corkboard, a notebook, an aurora, two Y2K pixel nights, stained glass, a brass orrery, a paper-cut shadow box, a night train, a living map), in one /custom-theme gallery, with a /my-themes thumbnail picker.",
   "author": {
     "name": "ribincao"
   },

@@ -108,6 +108,18 @@ export const SCENES = [
     roles: { accent: '#f08a58', danger: '#ff6a62', success: '#74c096', warning: '#efb654', pro: '#a79aff' },
     gray: { 'surface-0': '#0f0c1c', 'surface-1': '#161226', 'surface-2': '#1e1930', 'surface-3': '#27213b', 'text-primary': '#faf0e4', 'text-secondary': '#d8cbc0', 'text-muted': '#ada099' },
   },
+  {
+    id: 'night-train', title: 'Night Train', window: 'dark', glass: { blur: 3, tint: '#0b0e19', opacity: 0.44 },
+    still: { until: 24, ev: [[0, 'set', 'turns', 6], [20, 'move', 0.8, 0.6]] },
+    roles: { accent: '#f0a35a', danger: '#ff6c66', success: '#74bf98', warning: '#ecb653', pro: '#93a6ff' },
+    gray: { 'surface-0': '#090c16', 'surface-1': '#0f1320', 'surface-2': '#161b2a', 'surface-3': '#1e2435', 'text-primary': '#f5efe6', 'text-secondary': '#cfcac4', 'text-muted': '#a3a09f' },
+  },
+  {
+    id: 'living-atlas', title: 'Living Atlas', window: 'light', glass: { blur: 2, tint: '#f6f0e1', opacity: 0.44 },
+    still: { until: 14, ev: [[0, 'set', 'turns', 9], [1, 'set', 'busy', 1]] },
+    roles: { accent: '#b03324', danger: '#a3262c', success: '#3f7350', warning: '#8d640c', pro: '#4d5f94' },
+    gray: { 'surface-0': '#ece5d4', 'surface-1': '#f4eee0', 'surface-2': '#faf6eb', 'surface-3': '#faf6eb', 'text-primary': '#24201b', 'text-secondary': '#4b443a', 'text-muted': '#655c4e' },
+  },
 ]
 export const programOf = id => compile(`${root}/hooks/live/${id}/scene.ts`, acorn)
 /** The drawing under a scene, with the size an <img> needs to draw it sharp. */

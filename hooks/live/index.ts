@@ -1,7 +1,7 @@
 // The live scenes: shaders that answer the pointer and Claude's own work, each with a sound and colors of its own.
 // Their stills, thumbnails and colors are built by tools/live/build.mjs from the shaders. The corkboard, the
 // notebook, the aurora and the two Y2K nights were plain pictures once and keep their old ids, so a project that chose one
-// still has it. A new scene goes last: the picker's keys follow this order.
+// still has it. The picker shows them in this order.
 import type { Theme } from '../themes'
 import { LIVE_COLORS } from './colors'
 import { still as eventHorizonStill } from './event-horizon/still'
@@ -20,6 +20,8 @@ import { still as auroraStill } from './aurora/still'
 import { still as y2kAutumnStill } from './y2k-autumn/still'
 import { still as brassOrreryStill } from './brass-orrery/still'
 import { still as paperLanternStill } from './paper-lantern/still'
+import { still as nightTrainStill } from './night-train/still'
+import { still as livingAtlasStill } from './living-atlas/still'
 import {
   AURORA_SOUND,
   BRASS_ORRERY_SOUND,
@@ -27,6 +29,8 @@ import {
   EVENT_HORIZON_SOUND,
   INK_MOUNTAINS_SOUND,
   LIQUID_CHROME_SOUND,
+  LIVING_ATLAS_SOUND,
+  NIGHT_TRAIN_SOUND,
   NOTEBOOK_SOUND,
   PAPER_LANTERN_SOUND,
   RAIN_ON_GLASS_SOUND,
@@ -231,5 +235,29 @@ export const LIVE_THEMES: Theme[] = [
     ground: 'dark',
     sound: PAPER_LANTERN_SOUND,
     colors: LIVE_COLORS['paper-lantern'],
+  },
+  {
+    id: 'night-train',
+    title: 'Night Train',
+    blurb: 'A sleeping car on a moonlit coast. Hold your hand to the glass to see out; each finished turn brings a station by.',
+    window: 'dark',
+    glass: { blur: 3, tint: '#0b0e19', opacity: 0.44 },
+    scene: nightTrainStill,
+    shader: 'night-train',
+    ground: 'dark',
+    sound: NIGHT_TRAIN_SOUND,
+    colors: LIVE_COLORS['night-train'],
+  },
+  {
+    id: 'living-atlas',
+    title: 'Living Atlas',
+    blurb: 'A map of a country not settled yet. The ground rises under the pointer, rain runs down it, and each turn plants a flag.',
+    window: 'light',
+    glass: { blur: 2, tint: '#f6f0e1', opacity: 0.44 },
+    scene: livingAtlasStill,
+    shader: 'living-atlas',
+    ground: 'light',
+    sound: LIVING_ATLAS_SOUND,
+    colors: LIVE_COLORS['living-atlas'],
   },
 ]

@@ -312,3 +312,41 @@ export const PAPER_LANTERN_SOUND: Sound = {
     error: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['A2'], glide: -3, attack: 0.004, release: 0.7, gain: 0.34, filter: { type: 'lowpass', hz: 700 } }] },
   },
 }
+
+/** A sleeping car: the rumble of the wheels, air along the window, and a joint in the rail now and then. */
+export const NIGHT_TRAIN_SOUND: Sound = {
+  ambience: {
+    reverb: 0.15,
+    layers: [
+      { wave: 'brown', drone: true, gain: 0.42, filter: { type: 'lowpass', hz: 150, to: 210 }, tremolo: { hz: 0.1875, depth: 0.3 } },
+      { wave: 'pink', drone: true, gain: 0.1, filter: { type: 'bandpass', hz: 700, to: 1100 }, tremolo: { hz: 0.0625, depth: 0.5 } },
+      { wave: 'triangle', notes: [92, 104], scatter: 0.35, glide: -5, attack: 0.003, release: 0.07, gain: 0.13, filter: { type: 'lowpass', hz: 420 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.5, layers: [{ wave: 'triangle', notes: ['D4', 'E4', 'F4', 'G4', 'A4'], glide: -0.6, attack: 0.09, release: 0.8, gain: 0.13, filter: { type: 'lowpass', hz: 1300 } }, { wave: 'pink', attack: 0.06, release: 0.7, gain: 0.16, filter: { type: 'bandpass', hz: 1500, to: 800 } }] },
+    send: { reverb: 0.15, layers: [{ wave: 'triangle', notes: [120, 105], step: 0.11, glide: -5, attack: 0.002, release: 0.07, gain: 0.38 }] },
+    done: { reverb: 0.45, layers: [{ wave: 'sine', notes: ['G4', 'E4', 'C4'], step: 0.22, attack: 0.008, release: 0.9, gain: 0.17 }] },
+    ask: { reverb: 0.25, layers: [{ wave: 'sine', notes: ['A4', 0, 'A4'], step: 0.14, attack: 0.005, release: 0.2, gain: 0.26 }] },
+    error: { reverb: 0.25, layers: [{ wave: 'brown', attack: 0.04, release: 0.9, gain: 0.5, filter: { type: 'lowpass', hz: 260 } }] },
+  },
+}
+
+/** High ground on a clear day: wind over a ridge, a little water, and a far-off note. */
+export const LIVING_ATLAS_SOUND: Sound = {
+  ambience: {
+    reverb: 0.3,
+    layers: [
+      { wave: 'pink', drone: true, gain: 0.2, filter: { type: 'bandpass', hz: 360, to: 680 }, tremolo: { hz: 0.0625, depth: 0.55 } },
+      { wave: 'pink', drone: true, gain: 0.05, filter: { type: 'bandpass', hz: 2100, to: 2900 }, tremolo: { hz: 0.125, depth: 0.4 } },
+      { wave: 'triangle', notes: ['G4', 'A4', 'C5', 'D5', 'E5'], scatter: 0.04, attack: 0.03, release: 1.1, gain: 0.055, filter: { type: 'lowpass', hz: 1600 } },
+    ],
+  },
+  cues: {
+    click: { reverb: 0.2, layers: [{ wave: 'pink', attack: 0.03, release: 0.4, gain: 0.24, filter: { type: 'bandpass', hz: 2400, to: 1400 } }, { wave: 'sine', notes: [720, 830, 950, 1080, 1210], glide: 6, attack: 0.003, release: 0.08, gain: 0.2 }] },
+    send: { reverb: 0.1, layers: [{ wave: 'white', attack: 0.03, release: 0.18, gain: 0.2, filter: { type: 'bandpass', hz: 1700, to: 3000 } }] },
+    done: { reverb: 0.3, layers: [{ wave: 'triangle', notes: ['G4', 'C5', 'E5'], step: 0.12, attack: 0.005, release: 0.6, gain: 0.15 }, { wave: 'triangle', notes: [190], glide: -6, attack: 0.002, release: 0.08, gain: 0.3 }] },
+    ask: { reverb: 0.2, layers: [{ wave: 'triangle', notes: ['C4', 0, 'E4'], step: 0.13, attack: 0.004, release: 0.2, gain: 0.32 }] },
+    error: { reverb: 0.25, layers: [{ wave: 'triangle', notes: [150], glide: -6, attack: 0.003, release: 0.4, gain: 0.4 }] },
+  },
+}

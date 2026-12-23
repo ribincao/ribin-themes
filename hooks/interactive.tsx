@@ -79,6 +79,10 @@ export function overShader(
       return <Shader module="./live/brass-orrery/scene.ts" values={values}>{still}</Shader>
     case 'paper-lantern':
       return <Shader module="./live/paper-lantern/scene.ts" values={values}>{still}</Shader>
+    case 'night-train':
+      return <Shader module="./live/night-train/scene.ts" values={values}>{still}</Shader>
+    case 'living-atlas':
+      return <Shader module="./live/living-atlas/scene.ts" values={values}>{still}</Shader>
   }
 
   // Reached only by a name with no case above, which the type checker refuses on this line.
